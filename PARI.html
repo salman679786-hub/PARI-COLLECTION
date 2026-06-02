@@ -1,0 +1,2729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pari Collection | Luxury Gift & Accessories</title>
+    <!-- Tailwind CSS dynamic styling library -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Premium Google Fonts alignment -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome vector icons library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- EmailJS SDK live connection module -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandCream: '#FAF6F0',
+                        brandGold: '#8B5A2B',
+                        brandRed: '#E53E3E',
+                        brandBrown: '#5C4033',
+                        brandLightBrown: '#7F5A44',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .transition-all-300 {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #5C4033;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background-color: #F1F1F1;
+        }
+        .variant-active {
+            border-color: #5C4033 !important;
+            background-color: #5C4033 !important;
+            color: #FFFFFF !important;
+        }
+        .active-category-btn {
+            border-bottom: 2px solid #FAF6F0;
+            color: #FAF6F0 !important;
+        }
+        @keyframes pulse-gold {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+        .pulse-vip {
+            animation: pulse-gold 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-[#FDFBF9] text-gray-800 font-sans min-h-screen flex flex-col overflow-x-hidden">
+
+<!-- Top Promo Banner component -->
+<div class="bg-[#2B6CB0] text-white text-center py-2 px-4 text-xs font-semibold tracking-wider uppercase">
+    50% OFF MIGA DISCOUNT
+</div>
+
+<!-- Header layout with dynamic logo and action blocks -->
+<header class="bg-brandCream border-b border-stone-200 shadow-sm sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-4">
+        
+        <!-- Brand identity details -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
+            <div class="w-14 h-14 rounded-full overflow-hidden border border-stone-300 shadow-md bg-white flex items-center justify-center">
+                <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&q=80&w=150" 
+                     onerror="this.src='https://placehold.co/150x150/8b5a2b/ffffff?text=Pari'"
+                     class="w-full h-full object-cover" 
+                     alt="Pari Collection Logo">
+            </div>
+            <div>
+                <h1 class="font-serif text-xl md:text-2xl font-bold tracking-tight text-brandGold">PARI COLLECTION</h1>
+                <p class="text-[10px] md:text-xs text-stone-600 tracking-wider font-medium">Be The Style Icon</p>
+            </div>
+        </div>
+
+        <!-- Real-time catalog search bar -->
+        <div class="relative w-full md:w-1/3 max-w-xl">
+            <input type="text" id="global-search" oninput="handleSearch(this.value)" placeholder="Search premium watches, footwear, gifts, calculators..." 
+                   class="w-full bg-white border border-stone-300 text-sm py-2 px-4 pr-10 focus:ring-1 focus:ring-brandGold focus:border-brandGold outline-none transition-all duration-200 rounded-sm">
+            <i class="fa-solid fa-magnifying-glass absolute right-3 top-3 text-stone-400 text-xs"></i>
+        </div>
+
+        <!-- Nav action widgets -->
+        <div class="flex items-center gap-5">
+            <!-- Hidden admin control panel access -->
+            <button id="admin-dashboard-trigger" onclick="toggleAdminDashboardModal()" title="Admin Control Center" class="hidden relative text-amber-500 hover:text-amber-600 transition-all duration-200 flex flex-col items-center animate-bounce">
+                <i class="fa-solid fa-crown text-xl"></i>
+                <span class="text-[9px] uppercase tracking-wider font-bold mt-0.5">Admin</span>
+            </button>
+            <button onclick="handleProfileClick()" class="relative text-stone-700 hover:text-brandGold transition-all duration-200 flex flex-col items-center">
+                <i class="fa-regular fa-user text-xl"></i>
+                <span id="user-status-dot" class="absolute top-0 right-0 w-2.5 h-2.5 bg-gray-400 border-2 border-brandCream rounded-full"></span>
+            </button>
+            <button onclick="toggleCartDrawer()" class="relative text-stone-700 hover:text-brandGold transition-all duration-200 flex flex-col items-center">
+                <i class="fa-solid fa-bag-shopping text-xl"></i>
+                <span id="cart-badge" class="absolute -top-2 -right-2 bg-brandRed text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+            </button>
+            <a href="https://wa.me/919913637090?text=Hello%20Pari%20Collection,%20I'm%20interested%20in%20your%20luxury%20products." target="_blank" 
+               class="text-green-500 hover:text-green-600 transition-all duration-200 text-2xl flex items-center">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Category selector ribbon bar -->
+    <nav class="bg-brandRed text-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-center py-2.5 overflow-x-auto gap-6 text-xs font-semibold uppercase tracking-wider scrollbar-none">
+                <button onclick="filterCategory('All')" class="hover:text-amber-200 transition-all cursor-pointer whitespace-nowrap active-category-btn" id="cat-all">All Collections</button>
+                <button onclick="filterCategory('Watches')" class="hover:text-amber-200 transition-all cursor-pointer whitespace-nowrap" id="cat-watches">Watches</button>
+                <button onclick="filterCategory('Smart Watches')" class="hover:text-amber-200 transition-all cursor-pointer whitespace-nowrap" id="cat-smartwatches">Smart Watches</button>
+                <button onclick="filterCategory('Gift Items')" class="hover:text-amber-200 transition-all cursor-pointer whitespace-nowrap" id="cat-giftitems">Gift Items</button>
+                <button onclick="filterCategory('Footwear')" class="hover:text-amber-200 transition-all cursor-pointer whitespace-nowrap" id="cat-footwear">Footwear</button>
+                <button onclick="filterCategory('Mobile Accessories')" class="hover:text-amber-200 transition-all cursor-pointer whitespace-nowrap" id="cat-mobileaccessories">Accessories</button>
+                <button onclick="filterCategory('Calculators')" class="hover:text-amber-200 transition-all cursor-pointer whitespace-nowrap" id="cat-calculators">Calculators</button>
+                <button onclick="filterCategory('Alarm Clocks')" class="hover:text-amber-200 transition-all cursor-pointer whitespace-nowrap" id="cat-alarmclocks">Clocks</button>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<script>
+    // 30 unique, high-quality products database array mapping
+    const PRODUCTS_DATA = [
+        {
+            id: "wat-rolex-sub",
+            brand: "Rolex",
+            title: "Rolex Oyster Perpetual Cosmograph",
+            price: 18500,
+            originalPrice: 35000,
+            discount: 47,
+            exclusivePrice: 17200,
+            category: "Watches",
+            image: "https://images.unsplash.com/photo-1622434641406-a158123450f9?auto=format&fit=crop&q=80&w=600",
+            gallery: [
+                "https://images.unsplash.com/photo-1622434641406-a158123450f9?auto=format&fit=crop&q=80&w=600",
+                "https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&q=80&w=600"
+            ],
+            highlights: ["Chronograph gold bezel", "Prestige sapphire crystal", "Original Oyster fitment", "Luminous hands"],
+            options: { chainStrap: ["Yes", "Leather Strap"], color: ["Gold & Black", "Silver"], colorHex: ["#D4AF37", "#C0C0C0"], warranty: ["5 Years"] },
+            specs: { "Movement": "Superlative Chronometer", "Calibre": "4130 Manufacture", "Dial": "Deep Onyx with Gold Markings" }
+        },
+        {
+            id: "wat-fossil-heritage",
+            brand: "Fossil",
+            title: "Fossil Heritage Automatic Chrono",
+            price: 9499,
+            originalPrice: 18999,
+            discount: 50,
+            exclusivePrice: 8900,
+            category: "Watches",
+            image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&q=80&w=600",
+            gallery: ["https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&q=80&w=600"],
+            highlights: ["Skeletal view window", "Premium genuine leather", "Roman numeral markers"],
+            options: { chainStrap: ["Leather Strap", "Stainless Chain"], color: ["Saddle Brown", "Midnight Black"], colorHex: ["#8B4513", "#111111"], warranty: ["2 Years"] },
+            specs: { "Movement": "Japanese Automatic Miyota", "Case Material": "316L Stainless Steel", "Water Resistance": "50 Meters" }
+        },
+        {
+            id: "wat-seiko-presage",
+            brand: "Seiko",
+            title: "Seiko Presage Zen-Garden Special",
+            price: 14999,
+            originalPrice: 24999,
+            discount: 40,
+            exclusivePrice: 13500,
+            category: "Watches",
+            image: "https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&q=80&w=600",
+            gallery: ["https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&q=80&w=600"],
+            highlights: ["Textured white sand dial", "Box-shaped Hardlex glass", "Semi-skeleton design"],
+            options: { chainStrap: ["Steel Mesh", "Crocodile Leather"], color: ["Silver White", "Rose Gold Accent"], colorHex: ["#E5E5E5", "#B76E79"], warranty: ["3 Years"] },
+            specs: { "Calibre": "4R38 Automatic", "Power Reserve": "41 Hours", "Jewels": "24 Synthetic Rubies" }
+        },
+        {
+            id: "wat-fastrack-auto",
+            brand: "Fastrack",
+            title: "Fastrack Limited Edition Automatic",
+            price: 13999,
+            originalPrice: 19999,
+            discount: 30,
+            exclusivePrice: 12500,
+            category: "Watches",
+            image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=600",
+            gallery: ["https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=600"],
+            highlights: ["Striking skeleton dial", "Matte black custom finish", "Double-lock safety clasp"],
+            options: { chainStrap: ["Yes", "No"], color: ["Matte Black"], colorHex: ["#1A1A1A"], warranty: ["2 Years"] },
+            specs: { "Glass": "Scratchproof Sapphire", "Case Diameter": "44mm", "Luminescence": "Super-Luminova C3" }
+        },
+        {
+            id: "wat-diesel-chief",
+            brand: "Diesel",
+            title: "Diesel Mega Chief Gunmetal Chrono",
+            price: 7499,
+            originalPrice: 14999,
+            discount: 50,
+            exclusivePrice: 6990,
+            category: "Watches",
+            image: "https://images.unsplash.com/photo-1539874754764-5a96559165b0?auto=format&fit=crop&q=80&w=600",
+            gallery: ["https://images.unsplash.com/photo-1539874754764-5a96559165b0?auto=format&fit=crop&q=80&w=600"],
+            highlights: ["Oversized industrial casing", "Distinct protective bar", "Date window displays"],
+            options: { chainStrap: ["Gunmetal Link"], color: ["Onyx Black", "Rich Gold"], colorHex: ["#2B2B2B", "#D4AF37"], warranty: ["2 Years"] },
+            specs: { "Case Width": "51mm", "Glass": "Iridescent Mineral", "Chronograph accuracy": "1/10th second" }
+        },
+        {
+            id: "smw-boult-mirage",
+            brand: "Boult",
+            title: "Boult Mirage AMOLED Smart Watch",
+            price: 2800,
+            originalPrice: 9999,
+            discount: 72,
+            exclusivePrice: 2500,
+            category: "Smart Watches",
+            image: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&q=80&w=600",
+            gallery: [
+                "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&q=80&w=600",
+                "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&q=80&w=600"
+            ],
+            highlights: ["Always on Display", "Working Active Crown", "Single Chip BT 5.2 Calling", "Metallic Zinc Frame"],
+            options: { chainStrap: ["Yes", "Silicone Band"], color: ["Tan", "Silver", "Black"], colorHex: ["#C19A6B", "#C0C0C0", "#000000"], warranty: ["1 Year"] },
+            specs: { "Display": "1.39\" HD Amoled Display 360x360 px", "BT Version": "BT 5.2 Elite", "Sports Modes": "120+ Dedicated Trackers" }
+        },
+        {
+            id: "smw-fire-blizzard",
+            brand: "Fire Bolt",
+            title: "Fire Bolt Blizzard Pro Executive",
+            price: 3918,
+            originalPrice: 19999,
+            discount: 80,
+            exclusivePrice: 3500,
+            category: "Smart Watches",
+            image: "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&q=80&w=600",
+            gallery: ["https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&q=80&w=600"],
+            highlights: ["High definition rotating crown", "Triple-axis sensor suite", "Dynamic cardiac tracker"],
+            options: { chainStrap: ["Elite Steel Chain"], color: ["Platinum Silver", "Imperial Gold"], colorHex: ["#E5E5E5", "#D4AF37"], warranty: ["1 Year"] },
+            specs: { "Materials": "Corrosion Resistant Metal Alloy", "Battery Life": "Up to 7 Days", "IP Rating": "IP68 Certified" }
+        },
+        {
+            id: "smw-fire-sphere",
+            brand: "Fire Bolt",
+            title: "Fire Bolt Sphere Rugged Outdoor",
+            price: 2238,
+            originalPrice: 8999,
+            discount: 75,
+            exclusivePrice: 1990,
+            category: "Smart Watches",
+            image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=600",
+            gallery: ["https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=600"],
+            highlights: ["Impact proof outer cage", "Oxygen saturation analyzer", "Extreme environment rating"],
+            options: { chainStrap: ["No (Rugged Rubber)"], color: ["Deep Tactical Black", "Forest Green"], colorHex: ["#111111", "#2E5A2E"], warranty: ["1 Year"] },
+            specs: { "Display Panel": "1.43\" TFT Toughened Pane", "Sensors": "Optical Heart, 3-Axis Gyro", "Waterproofing": "100m Hydro Resist" }
+        },
+        {
+            id: "smw-samsung-ultra",
+            brand: "Samsung",
+            title: "Samsung Galaxy Watch Premium Luxe",
+            price: 24999,
+            originalPrice: 39999,
+            discount: 37,
+            exclusivePrice: 22500,
+            category: "Smart Watches",
+            image: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&q=80&w=600",
+            gallery: ["https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&q=80&w=600"],
+            highlights: ["BioActive multi-sensor array", "Seamless WearOS custom build", "Titanium luxury chassis"],
+            options: { chainStrap: ["Premium Mesh Link", "Hybrid Leather"], color: ["Deep Onyx", "Champagne Gold"], colorHex: ["#1E1E1E", "#E6D4B8"], warranty: ["2 Years"] },
+            specs: { "System": "WearOS Powered by Samsung", "Memory": "16GB Internal Storage", "Biometrics": "ECG, Blood Pressure, BIA Analysis" }
+        },
+        {
+            id: "smw-apple-prestige",
+            brand: "Apple Watch",
+            title: "Apple Watch Prestige Edition Series",
+            price: 29999,
+            originalPrice: 49999,
+            discount: 40,
+            exclusivePrice: 27500,
+            category: "Smart Watches",
+            image: "https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?auto=format&fit=crop&q=80&w=600",
+            gallery: ["https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?auto=format&fit=crop&q=80&w=600"],
+            highlights: ["Ultra fluid Always-On Retina", "Advanced crash sensing metrics", "Elite hermes style graphics"],
+            options: { chainStrap: ["Metal Link Band", "Ventilated Sport Loop"], color: ["Midnight Metal", "Silver Chrome"], colorHex: ["#252525", "#F0F0F0"], warranty: ["2 Years"] },
+            specs: { "Processor": "S9 Dual-Core SIP", "Brightness": "Up to 2000 Nits Brightness", "Cellular Support": "eSIM Activated" }
+        },
+        {
+            id: "gft-swarovski-pen",
+            brand: "Swarovski",
+            title: "Swarovski Crystalline Aura Gift Pen Set",
+            price: 4500,
+            originalPrice: 8999,
+            discount: 50,
+            exclusivePrice: 4200,
+            category: "Gift Items",
+            image: "https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&q=80&w=600",
+            gallery: ["https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&q=80&w=600"],
+            highlights: ["Encrusted with 1200 crystals", "Chrome-plated high gloss trim", "Exquisite leatherette velvet case"],
+            options: { giftWrap: ["Premium Velvet", "Classic Red Card"], color: ["Aura Gold", "Rose Quartz"], colorHex: ["#D4AF37", "#E0B0FF"], warranty: ["1 Year"] },
+            specs: { "Ink Type": "German Schmidt Refill", "Chassis": "Brass base with electroplating", "Weight": "38 grams Balanced Weight" }
+        },
+        {
+            id: "gft-parker-sonnet",
+            brand: "Parker",
+            title: "Parker Sonnet 18K Solid Gold Pen",
+            price: 6200,
+            originalPrice: 9999,
+            discount: 38,
+            exclusivePrice: 5800,
+            category: "Gift Items",
+            image: "https://images.unsplash.com/photo-1569003339405-ea396a5a8a90?auto=format&fit=crop&q=80&w=600",
+            gallery: ["https://images.unsplash.com/photo-1569003339405-ea396a5a8a90?auto=format&fit=crop&q=80&w=600"],
+            highlights: ["Hand-assembled precision", "18K Gold plated custom nib", "Supplied with premium converter"],
+            options: { giftWrap: ["Yes", "No"], color: ["Black Gold Accent", "Stainless Steel GT"], colorHex: ["#111111", "#D4AF37"], warranty: ["2 Years"] },
+            specs: { "Writing Type": "Fountain Pen", "Nib Size": "Fine (0.5mm)", "Ink Feed": "Dual-channel capillary ink supply" }
+        },
+        {
+            id: "gft-royal-wallet",
+            brand: "Pari Premium",
+            title: "Royal Tannery Saffiano Leather Set",
+            price: 3500,
+            originalPrice: 6999,
+            discount: 50,
+            exclusivePrice: 3200,
+            category: "Gift Items",
+            image: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&q=80&w=600",
+            gallery: ["https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&q=80&w=600"],
+            highlights: ["Full-grain Saffiano calfskin", "Includes matching keyfob", "RFID anti-theft layout shield"],
+            options: { giftWrap: ["Luxe Gold Ribbon"], color: ["Saddle Tan", "Onyx Black"], colorHex: ["#A0522D", "#1A1A1A"], warranty: ["1 Year"] },
+            specs: { "Slots": "8 Card Slots, 2 Cash Slots", "Belt Type": "Auto-clasp micro-adjust", "Country of Origin": "India" }
+        },
+        {
+            id: "gft-hourglass-sand",
+            brand: "Luxe Chrono",
+            title: "Luxury Hourglass Brass Sand Clock",
+            price: 2499,
+            originalPrice: 4999,
+            discount: 50,
+            exclusivePrice: 2200,
+            category: "Gift Items",
+            image: "https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?auto=format&fit=crop&q=80&w=600",
+            gallery: ["https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?auto=format&fit=crop&q=80&w=600"],
+            highlights: ["Hand-blown durable borosilicate", "Solid vintage brass frame support", "Highly aesthetic executive display"],
+            options: { giftWrap: ["Standard Satin Box"], color: ["Gilded Gold Frame"], colorHex: ["#D4AF37"], warranty: ["1 Year"] },
+            specs: { "Duration": "Exactly 30 Minutes (+/- 10 sec)", "Sand Medium": "Ultra-Fine Powdered Amethyst", "Height": "24 cm" }
+        },
+        {
+            id: "gft-brass-compass",
+            brand: "Voyager",
+            title: "Voyager Hand-Engraved Brass Compass",
+            price: 1899,
+            originalPrice: 3999,
+            discount: 52,
+            exclusivePrice: 1750,
+            category: "Gift Items",
+            image: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&q=80&w=600",
+            gallery: ["https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&q=80&w=600"],
+            highlights: ["Authentic working fluid compass", "Beautifully engraved lid details", "Stitched antique leather pouch"],
+            options: { giftWrap: ["Yes", "No"], color: ["Aged Brass Finish"], colorHex: ["#C5A059"], warranty: ["1 Year"] },
+            specs: { "Chassis": "Heavy Brass Cast", "Scale": "360-degree graduated dial", "Damping": "Liquid-filled stabilization" }
+        },
+        {
+            id: "ftw-oxford-leather",
+            brand: "Louis Executive",
+            title: "Louis Executive Brogue Oxford Shoes",
+            price: 5499,
+            originalPrice: 10999,
+            discount: 50,
+            exclusivePrice: 4999,
+            category: "Footwear",
+            image: "https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&q=80&w=600",
+            gallery: ["https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&q=80&w=600"],
+            highlights: ["Hand-burnished Italian calfskin", "Blake stitch welt construction", "Cushioned memory foam layer"],
+            options: { size: ["7 UK", "8 UK", "9 UK", "10 UK"], color: ["Cognac Brown", "Sleek Black"], colorHex: ["#8B5A2B", "#111111"], warranty: ["6 Months"] },
+            specs: { "Sole Type": "Anti-Skid Compressed Rubber Leather", "Lining": "Breathable Nappa Leather", "Vamp": "Full-grain genuine calfskin" }
+        },
+        {
+            id: "ftw-woodland-boot",
+            brand: "Woodland",
+            title: "Woodland Trailblazer Nubuck Boots",
+            price: 4800,
+            originalPrice: 7999,
+            discount: 40,
+            exclusivePrice: 4400,
+            category: "Footwear",
+            image: "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&q=80&w=600",
+            gallery: ["https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&q=80&w=600"],
+            highlights: ["Weatherproof treated nubuck", "Triple-grip thick waffle outsole", "Engineered for rugged terrain"],
+            options: { size: ["8 UK", "9 UK", "10 UK"], color: ["Khaki Sand", "Forest Olive"], colorHex: ["#D2B48C", "#556B2F"], warranty: ["1 Year"] },
+            specs: { "Waterproofing": "Hydrophobic Sealed Stitching", "Midsole": "Shock-Absorbing Molded EVA", "Collar": "Padded mesh cushion" }
+        },
+        {
+            id: "ftw-clarks-chelsea",
+            brand: "Clarks",
+            title: "Clarks Suede Chelsea Elite Boots",
+            price: 7999,
+            originalPrice: 12999,
+            discount: 38,
+            exclusivePrice: 7500,
+            category: "Footwear",
+            image: "https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&q=80&w=600",
+            gallery: ["https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&q=80&w=600"],
+            highlights: ["Ultra soft suede architecture", "Elasticated side panels for slip", "Signature crepe textured sole"],
+            options: { size: ["7 UK", "8 UK", "9 UK", "10 UK"], color: ["Sand Suede", "Slate Grey Suede"], colorHex: ["#E1C699", "#708090"], warranty: ["6 Months"] },
+            specs: { "Upper": "Premium English Suede Leather", "Insock": "Ortholite anti-microbial fitment", "Weight": "Ultra Lightweight" }
+        },
+        {
+            id: "ftw-nike-cushion",
+            brand: "Nike Air",
+            title: "Nike Air Max Sport Executive Sneaker",
+            price: 8499,
+            originalPrice: 13999,
+            discount: 39,
+            exclusivePrice: 7900,
+            category: "Footwear",
+            image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=600",
+            gallery: ["https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=600"],
+            highlights: ["Translucent Max Air heel capsule", "Engineered honeycomb mesh weave", "Ergonomically contoured arch support"],
+            options: { size: ["8 UK", "9 UK", "10 UK"], color: ["Dynamic Red & White", "Noir Stealth Black"], colorHex: ["#E53E3E", "#252525"], warranty: ["1 Year"] },
+            specs: { "Sole Type": "Nitrile Rubber Outsole", "Weight": "280 grams extremely breathable", "Tech": "Nitrogen-infused gas pod cushioning" }
+        },
+        {
+            id: "ftw-pari-loafer",
+            brand: "Pari Premium",
+            title: "Pari Premium Suede Penny Loafers",
+            price: 3299,
+            originalPrice: 5999,
+            discount: 45,
+            exclusivePrice: 2990,
+            category: "Footwear",
+            image: "https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&q=80&w=600",
+            gallery: ["https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&q=80&w=600"],
+            highlights: ["Dashing hand-stitched detailing", "Supple driving sole flexibility", "Slip-on casual executive elegance"],
+            options: { size: ["7 UK", "8 UK", "9 UK", "10 UK"], color: ["Suede Camel Tan", "Deep Navy Blue"], colorHex: ["#C2B280", "#000080"], warranty: ["3 Months"] },
+            specs: { "Material": "Selected Velvet-textured Suede", "Lining": "Odor-control bamboo fiber lining", "Clasp": "Traditional Slip-on Penny Slot" }
+        },
+        {
+            id: "mac-alcantara-case",
+            brand: "Alcantara",
+            title: "Premium Alcantara Magnetic Phone Case",
+            price: 2200,
+            originalPrice: 3999,
+            discount: 45,
+            exclusivePrice: 1999,
+            category: "Mobile Accessories",
+            image: "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&q=80&w=600",
+            gallery: ["https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&q=80&w=600"],
+            highlights: ["Made with Italian imported fabric", "MagSafe fully compatible array", "Aluminum responsive buttons"],
+            options: { size: ["iPhone 15 Pro", "iPhone 15 Pro Max", "Galaxy S24 Ultra"], color: ["Graphite Charcoal", "Emerald Green"], colorHex: ["#3A3A3A", "#0F52BA"], warranty: ["6 Months"] },
+            specs: { "Material": "Italian Alcantara Polyester/Polyurethane Blend", "Magnet Strength": "15N N52 Neodymium Magnets", "Thickness": "Only 1.2 mm thin" }
+        },
+        {
+            id: "mac-matrix-mag",
+            brand: "Matrix Mag",
+            title: "Carbon Fiber MagSafe 10000mAh Power Bank",
+            price: 3500,
+            originalPrice: 6999,
+            discount: 50,
+            exclusivePrice: 3200,
+            category: "Mobile Accessories",
+            image: "https://images.unsplash.com/photo-1622434641406-a158123450f9?auto=format&fit=crop&q=80&w=600",
+            gallery: ["https://images.unsplash.com/photo-1622434641406-a158123450f9?auto=format&fit=crop&q=80&w=600"],
+            highlights: ["Sleek woven carbon fiber texture", "Integrated aluminum folding stand", "Simultaneous dual device charge"],
+            options: { color: ["Matte Weave Black", "Silver Weave"], colorHex: ["#1C1C1C", "#9E9E9E"], warranty: ["1 Year"] },
+            specs: { "Capacity": "10000 mAh Lithium Polymer", "Wireless output": "15W Fast Qi Magnetic", "Wired output": "PD 22.5W USB-C Type" }
+        },
+        {
+            id: "mac-arbor-pad",
+            brand: "Arbor Qi",
+            title: "Walnut Wood Dual Wireless Charging Dock",
+            price: 2890,
+            originalPrice: 4999,
+            discount: 42,
+            exclusivePrice: 2650,
+            category: "Mobile Accessories",
+            image: "https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&q=80&w=600",
+            gallery: ["https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&q=80&w=600"],
+            highlights: ["Handmade walnut solid wood block", "Dual coil rapid power induction", "Soft non-slip protective bottom"],
+            options: { color: ["Dark Walnut", "Light Maple"], colorHex: ["#4B3621", "#F5E6D3"], warranty: ["1 Year"] },
+            specs: { "Certification": "Qi 2.0 Certified", "Input Power": "9V/3A Type-C Interface", "Coils": "Twin Smart Copper Coils" }
+        },
+        {
+            id: "mac-talon-airpods",
+            brand: "Talon Case",
+            title: "Talon Full-Grain Horween Leather Case",
+            price: 1499,
+            originalPrice: 2999,
+            discount: 50,
+            exclusivePrice: 1350,
+            category: "Mobile Accessories",
+            image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=600",
+            gallery: ["https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=600"],
+            highlights: ["Premium Horween leather exterior", "Visible status indicator cutout", "Soft micro-fiber anti-scratch lining"],
+            options: { size: ["AirPods Pro 2", "AirPods 3"], color: ["Tan Horween Leather", "Classic Black Leather"], colorHex: ["#B87333", "#111111"], warranty: ["1 Year"] },
+            specs: { "Leather Type": "Horween Vegetable Tanned Leather", "Attachment": "Solid Brass D-Ring loop", "Charging": "Qi Compatible" }
+        },
+        {
+            id: "cal-texas-gold",
+            brand: "Texas Instruments",
+            title: "Texas TI-84 Plus CE Gold Edition",
+            price: 12500,
+            originalPrice: 19999,
+            discount: 37,
+            exclusivePrice: 11500,
+            category: "Calculators",
+            image: "https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?auto=format&fit=crop&q=80&w=600",
+            gallery: ["https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?auto=format&fit=crop&q=80&w=600"],
+            highlights: ["High-res full color display", "Advanced engineering graph rendering", "Thin design with rechargeable pack"],
+            options: { color: ["Metallic Gold Shell", "Classic Onyx"], colorHex: ["#D4AF37", "#1A1A1A"], warranty: ["2 Years"] },
+            specs: { "Display": "320 x 240 pixels (2.8 inch Color Screen)", "Memory": "3MB FLASH ROM, 154KB RAM", "Functions": "Matrix ops, real and complex calculations, dynamic regression" }
+        },
+        {
+            id: "cal-hp-financial",
+            brand: "HP Platinum",
+            title: "HP 12c Financial Calculator Platinum",
+            price: 9800,
+            originalPrice: 15999,
+            discount: 38,
+            exclusivePrice: 9200,
+            category: "Calculators",
+            image: "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&q=80&w=600",
+            gallery: ["https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&q=80&w=600"],
+            highlights: ["Legendary professional industry gold standard", "RPN and Algebraic entry input formats", "Metal bezel premium body plate"],
+            options: { color: ["Platinum Edition"], colorHex: ["#E5E5E5"], warranty: ["2 Years"] },
+            specs: { "Functions": "130+ Built-in business, financial, statistical routines", "Algorithm": "RPN System entry", "Life": "Up to 5 years standard cell pack" }
+        },
+        {
+            id: "cal-lofree-retro",
+            brand: "Lofree",
+            title: "Lofree Retro Mechanical Digit Calculator",
+            price: 4200,
+            originalPrice: 7999,
+            discount: 47,
+            exclusivePrice: 3900,
+            category: "Calculators",
+            image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=600",
+            gallery: ["https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=600"],
+            highlights: ["Clicky Gateron Blue switches", "Ergonomic 15-degree desktop design", "Large bright LCD screen"],
+            options: { color: ["Retro White-Cream", "Mint Green"], colorHex: ["#F9F6F0", "#98FF98"], warranty: ["1 Year"] },
+            specs: { "Switches": "Mechanical Gateron Blue Hot-Swappable", "Digits": "10-Digit Screen capacity", "Battery": "1 x AAA alkaline cell" }
+        },
+        {
+            id: "alc-ajanta-office",
+            brand: "Ajanta",
+            title: "Ajanta AQ-2147 Quartz sweep clock",
+            price: 392,
+            originalPrice: 999,
+            discount: 61,
+            exclusivePrice: 350,
+            category: "Alarm Clocks",
+            image: "https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?auto=format&fit=crop&q=80&w=600",
+            gallery: ["https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?auto=format&fit=crop&q=80&w=600"],
+            highlights: ["Silent sweeping second mechanism", "Abstract skyblue design baseplate", "Ultra-efficient power design"],
+            options: { color: ["Blue Sweep face", "Standard Pure White"], colorHex: ["#1E3A8A", "#FFFFFF"], warranty: ["1 Year"] },
+            specs: { "Battery": "1 x AA standard cell", "Casing": "High density lightweight polymer", "Diameter": "30 cm" }
+        },
+        {
+            id: "alc-seiko-bedside",
+            brand: "Seiko Luminous",
+            title: "Seiko Quiet Sweep Bedside Bell Alarm",
+            price: 2500,
+            originalPrice: 4500,
+            discount: 44,
+            exclusivePrice: 2300,
+            category: "Alarm Clocks",
+            image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&q=80&w=600",
+            gallery: ["https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&q=80&w=600"],
+            highlights: ["Powerful metallic twin bell ring", "Entirely silent quartz operation", "Auto-glowing luminous numbers"],
+            options: { color: ["Imperial Gold Bell", "Sleek Chrome Bell"], colorHex: ["#D4AF37", "#C0C0C0"], warranty: ["1 Year"] },
+            specs: { "Type": "Bedside Analog Mechanical Clapper", "Luminescence": "Micro-Luminova non-radioactive dial", "Snooze": "5 minute press interval" }
+        },
+        {
+            id: "alc-aura-wooden",
+            brand: "Aura Minimalist",
+            title: "Aura Minimalist Wooden LED Alarm Block",
+            price: 1850,
+            originalPrice: 3999,
+            discount: 53,
+            exclusivePrice: 1690,
+            category: "Alarm Clocks",
+            image: "https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?auto=format&fit=crop&q=80&w=600",
+            gallery: ["https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?auto=format&fit=crop&q=80&w=600"],
+            highlights: ["Stunning solid cedar block look", "Acoustic clap sound activation", "Integrated digital temperature reader"],
+            options: { color: ["Dark Walnut wood", "Bamboo Light wood"], colorHex: ["#5C4033", "#DEB887"], warranty: ["1 Year"] },
+            specs: { "Sensor": "Voice/Noise activation sensor 60db threshold", "Display": "OLED White characters behind natural veneer", "Power": "Dual USB cord + 3 AAA backup" }
+        },
+        {
+            id: "alc-chrono-bell",
+            brand: "Chrono Classic",
+            title: "Chrono Classic Double Bell Metal Alarm",
+            price: 1299,
+            originalPrice: 2499,
+            discount: 48,
+            exclusivePrice: 1150,
+            category: "Alarm Clocks",
+            image: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&q=80&w=600",
+            gallery: ["https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&q=80&w=600"],
+            highlights: ["Classic 1980s styling cues", "Loud continuous striker mechanism", "Top warm yellow backlight key"],
+            options: { color: ["Rose Quartz Pink", "Matte Gunmetal"], colorHex: ["#FFC0CB", "#374151"], warranty: ["1 Year"] },
+            specs: { "Chassis": "Reinforced stainless alloy", "Accuracy": "Less than 1 sec drift/day", "Weight": "180g stable desktop load" }
+        }
+    ];
+</script>
+
+<main class="flex-1 w-full flex flex-col" id="main-content-area">
+    
+    <!-- HOME VIEW SECTION -->
+    <section id="home-view" class="w-full">
+        
+        <!-- Hero Slider Banner matching Screenshot layout -->
+        <div class="bg-white border-b border-stone-200">
+            <div class="max-w-7xl mx-auto px-4 py-6 md:py-10 grid grid-cols-1 md:grid-cols-2 items-center gap-8">
+                <div class="space-y-6 text-center md:text-left">
+                    <span class="inline-block bg-brandRed/10 text-brandRed text-xs font-bold uppercase tracking-[0.2em] px-3 py-1.5 rounded-full animate-pulse">
+                        MIGA SPECIAL EVENT
+                    </span>
+                    <h2 class="font-serif text-4xl md:text-6xl font-extrabold text-stone-900 leading-tight">
+                        Exclusive Luxury <br><span class="text-brandGold">Timepieces & Gifts</span>
+                    </h2>
+                    <p class="text-stone-600 text-sm md:text-base font-light max-w-md leading-relaxed">
+                        Exquisite hand-selected curations from the world's finest brands. 100% authenticated accessories, footwear, clocks, and high-performance engineering tools.
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-4">
+                        <button onclick="scrollToCollection()" class="bg-brandBrown text-white hover:bg-black font-semibold text-xs uppercase tracking-widest py-3 px-8 transition-all duration-300 shadow-lg rounded-sm">
+                            Explore Catalog
+                        </button>
+                        <a href="https://wa.me/919913637090" target="_blank" class="border border-brandBrown text-brandBrown hover:bg-brandCream font-semibold text-xs uppercase tracking-widest py-3 px-8 transition-all duration-300 flex items-center gap-2 rounded-sm">
+                            <i class="fa-brands fa-whatsapp text-green-500 text-sm"></i> WhatsApp Salon
+                        </a>
+                    </div>
+                </div>
+                <!-- 50% Off big banner match -->
+                <div class="flex items-center justify-center bg-stone-50 p-6 md:p-10 border border-stone-100 shadow-sm relative group overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-brandCream/40 to-transparent opacity-100 pointer-events-none"></div>
+                    <div class="text-center relative z-10 transition-transform duration-500 group-hover:scale-105">
+                        <div class="text-[120px] md:text-[180px] font-black leading-none text-brandRed font-serif drop-shadow-xl select-none">
+                            50%
+                        </div>
+                        <div class="text-3xl md:text-4xl font-extrabold tracking-widest text-stone-900 uppercase font-serif -mt-4">
+                            OFF
+                        </div>
+                        <div class="mt-4 bg-brandRed text-white text-[10px] md:text-xs tracking-[0.3em] font-semibold py-2 px-6 inline-block uppercase">
+                            Miga Discount Limited Sale
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Browse Categories Container -->
+        <div class="max-w-7xl mx-auto px-4 py-12">
+            <h3 class="font-serif text-2xl md:text-3xl font-bold text-stone-900 mb-8 border-b border-stone-200 pb-3 flex items-center justify-between">
+                <span>Browse Categories</span>
+                <span class="text-xs uppercase tracking-widest text-stone-400 font-sans font-normal">Authentic Curations</span>
+            </h3>
+
+            <!-- Custom Category Grid mapping precisely to categories -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
+                <!-- S - Footwear -->
+                <div onclick="filterCategory('Footwear')" class="group cursor-pointer text-center bg-white border border-stone-200 p-4 shadow-sm hover:shadow-md transition-all-300 rounded-sm">
+                    <div class="aspect-square bg-purple-100 flex items-center justify-center font-serif text-4xl font-semibold text-purple-700 mb-3 group-hover:scale-105 transition-transform rounded-sm">
+                        S
+                    </div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-stone-700 block mt-2">Sandels & Shoes</span>
+                </div>
+
+                <!-- CASIO - Calculators -->
+                <div onclick="filterCategory('Calculators')" class="group cursor-pointer text-center bg-white border border-stone-200 p-4 shadow-sm hover:shadow-md transition-all-300 rounded-sm">
+                    <div class="aspect-square bg-[#FAF6F0] flex flex-col items-center justify-center mb-3 group-hover:scale-105 transition-transform rounded-sm">
+                        <span class="font-serif text-xl font-black text-blue-900 tracking-wider">CASIO</span>
+                    </div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-stone-700 block mt-2">Calculators</span>
+                </div>
+
+                <!-- M - Gift Items -->
+                <div onclick="filterCategory('Gift Items')" class="group cursor-pointer text-center bg-white border border-stone-200 p-4 shadow-sm hover:shadow-md transition-all-300 rounded-sm">
+                    <div class="aspect-square bg-amber-100 flex items-center justify-center font-serif text-4xl font-semibold text-amber-600 mb-3 group-hover:scale-105 transition-transform rounded-sm">
+                        M
+                    </div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-stone-700 block mt-2">Executive Gifts</span>
+                </div>
+
+                <!-- E - Traditional Watches -->
+                <div onclick="filterCategory('Watches')" class="group cursor-pointer text-center bg-white border border-stone-200 p-4 shadow-sm hover:shadow-md transition-all-300 rounded-sm">
+                    <div class="aspect-square bg-indigo-100 flex items-center justify-center font-serif text-4xl font-semibold text-indigo-700 mb-3 group-hover:scale-105 transition-transform rounded-sm">
+                        E
+                    </div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-stone-700 block mt-2">Emporio Watches</span>
+                </div>
+
+                <!-- G - Mobile Accessories -->
+                <div onclick="filterCategory('Mobile Accessories')" class="group cursor-pointer text-center bg-white border border-stone-200 p-4 shadow-sm hover:shadow-md transition-all-300 rounded-sm">
+                    <div class="aspect-square bg-teal-100 flex items-center justify-center font-serif text-4xl font-semibold text-teal-700 mb-3 group-hover:scale-105 transition-transform rounded-sm">
+                        G
+                    </div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-stone-700 block mt-2">G-Accessories</span>
+                </div>
+
+                <!-- Rolex Crown - Luxury Chronographs -->
+                <div onclick="filterCategory('Watches')" class="group cursor-pointer text-center bg-white border border-stone-200 p-4 shadow-sm hover:shadow-md transition-all-300 rounded-sm">
+                    <div class="aspect-square bg-black flex flex-col items-center justify-center mb-3 group-hover:scale-105 transition-transform border border-amber-500/20 rounded-sm">
+                        <i class="fa-solid fa-crown text-amber-500 text-3xl mb-1"></i>
+                        <span class="font-serif text-[10px] font-bold text-stone-300 tracking-[0.2em]">ROLEX</span>
+                    </div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-stone-700 block mt-2">Rolex Collection</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROMOTIONAL ROW 1: Smart Watches -->
+        <div class="max-w-7xl mx-auto px-4 py-8">
+            <div class="flex flex-col lg:flex-row gap-6">
+                <!-- Left Black/Red 50% Off Banner Block -->
+                <div class="w-full lg:w-1/4 bg-stone-950 text-white p-8 flex flex-col justify-between items-center text-center relative overflow-hidden border-2 border-brandRed/20 min-h-[300px] rounded-sm">
+                    <div class="absolute inset-0 bg-gradient-to-b from-stone-900 to-black opacity-80"></div>
+                    <div class="relative z-10 w-full">
+                        <h4 class="text-2xl font-black text-brandRed font-serif tracking-wider uppercase mb-1">50% OFF</h4>
+                        <div class="h-[2px] bg-brandRed w-16 mx-auto mb-4"></div>
+                        <h5 class="text-3xl font-extrabold tracking-widest uppercase font-serif mb-2">SALE</h5>
+                        <p class="text-[10px] text-amber-500 uppercase tracking-[0.2em] font-bold">MIGA DISCOUNT</p>
+                    </div>
+                    <div class="relative z-10 w-full mt-6">
+                        <span class="text-xs text-stone-300 font-light block mb-4">Ultimate Intelligent Series Watches</span>
+                        <button onclick="filterCategory('Smart Watches')" class="bg-brandRed hover:bg-red-700 text-white text-[10px] uppercase tracking-widest font-bold py-2.5 px-6 rounded-none transition-all w-full">
+                            View All
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Slider Container -->
+                <div class="w-full lg:w-3/4 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="text-xs uppercase tracking-widest font-bold text-stone-500">Premium Smart Watches</h4>
+                        <div class="flex gap-2">
+                            <button onclick="scrollSlider('row-1', -1)" class="w-8 h-8 rounded-full border border-stone-200 bg-white hover:bg-stone-50 flex items-center justify-center text-stone-600 transition-all"><i class="fa-solid fa-angle-left text-xs"></i></button>
+                            <button onclick="scrollSlider('row-1', 1)" class="w-8 h-8 rounded-full border border-stone-200 bg-white hover:bg-stone-50 flex items-center justify-center text-stone-600 transition-all"><i class="fa-solid fa-angle-right text-xs"></i></button>
+                        </div>
+                    </div>
+                    <div id="row-1" class="flex gap-6 overflow-x-auto scroll-smooth custom-scrollbar pb-3 snap-x">
+                        <!-- Smart Watches injected here dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROMOTIONAL ROW 2: Luxury Traditional Watches -->
+        <div class="max-w-7xl mx-auto px-4 py-8">
+            <div class="flex flex-col lg:flex-row gap-6">
+                <!-- Left Wing Orange Curve Banner Block -->
+                <div class="w-full lg:w-1/4 bg-[#FAFAF8] p-8 flex flex-col justify-between items-center text-center relative border border-stone-200 min-h-[300px] rounded-sm">
+                    <div class="relative z-10 w-full">
+                        <div class="w-28 h-28 mx-auto flex items-center justify-center relative mb-4">
+                            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10,50 Q50,10 90,50 Q50,90 10,50" stroke="#F57C00" stroke-width="4" fill="none"/>
+                                <path d="M20,50 Q50,20 80,50 Q50,80 20,50" stroke="#FF9800" stroke-width="2" fill="none"/>
+                            </svg>
+                            <span class="text-xs font-bold text-orange-600 uppercase tracking-widest relative z-10 font-serif">Miga Sell</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-stone-800">10-60% off</h4>
+                    </div>
+                    <div class="relative z-10 w-full">
+                        <button onclick="filterCategory('Watches')" class="bg-black hover:bg-stone-800 text-white text-[10px] uppercase tracking-widest font-bold py-2.5 px-6 rounded-none transition-all w-full">
+                            View All
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Slider Container -->
+                <div class="w-full lg:w-3/4 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="text-xs uppercase tracking-widest font-bold text-stone-500">Premium Traditional Horology</h4>
+                        <div class="flex gap-2">
+                            <button onclick="scrollSlider('row-2', -1)" class="w-8 h-8 rounded-full border border-stone-200 bg-white hover:bg-stone-50 flex items-center justify-center text-stone-600 transition-all"><i class="fa-solid fa-angle-left text-xs"></i></button>
+                            <button onclick="scrollSlider('row-2', 1)" class="w-8 h-8 rounded-full border border-stone-200 bg-white hover:bg-stone-50 flex items-center justify-center text-stone-600 transition-all"><i class="fa-solid fa-angle-right text-xs"></i></button>
+                        </div>
+                    </div>
+                    <div id="row-2" class="flex gap-6 overflow-x-auto scroll-smooth custom-scrollbar pb-3 snap-x">
+                        <!-- Fastrack & Rolex watches loaded here dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STANDARD COMPREHENSIVE LUXURY GRID -->
+        <div class="max-w-7xl mx-auto px-4 py-12" id="catalog-section">
+            <h3 class="font-serif text-2xl md:text-3xl font-bold text-stone-900 mb-2">Our Premium Collection</h3>
+            <p class="text-xs text-stone-500 uppercase tracking-widest mb-8">All Authentic Masterpieces // Certified 30 Premium Selections</p>
+            
+            <div id="general-catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Injected via dynamic database rendering -->
+            </div>
+        </div>
+
+    </section>
+
+    <!-- PRODUCT DETAIL SCREEN VIEW -->
+    <section id="product-detail-view" class="w-full hidden bg-white">
+        <div class="max-w-7xl mx-auto px-4 py-8">
+            
+            <!-- Breadcrumbs navigation -->
+            <div class="flex items-center gap-2 text-xs text-stone-500 uppercase tracking-wider mb-8">
+                <span onclick="navigateTo('home')" class="hover:text-brandGold cursor-pointer transition-all">Home</span>
+                <span>/</span>
+                <span id="detail-breadcrumb-brand" class="hover:text-brandGold cursor-pointer transition-all">Boult</span>
+                <span>/</span>
+                <span class="text-stone-800 font-semibold" id="detail-breadcrumb-title">Boult Mirage</span>
+            </div>
+
+            <!-- Main Interactive Display Block -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                
+                <!-- Left Vertical Thumbnails -->
+                <div class="lg:col-span-1 order-2 lg:order-1 flex flex-row lg:flex-col gap-3 overflow-x-auto lg:overflow-x-visible" id="detail-thumbnail-list">
+                    <!-- Loaded dynamically -->
+                </div>
+
+                <!-- Main Display Image -->
+                <div class="lg:col-span-5 order-1 lg:order-2 border border-stone-200 bg-stone-50 flex items-center justify-center p-4 relative group overflow-hidden rounded-sm">
+                    <img id="detail-main-img" src="" 
+                         onerror="this.src='https://placehold.co/600x600/f5f5f5/5c4033?text=Premium+Collection'" 
+                         class="w-full max-h-[500px] object-contain transition-transform duration-500 group-hover:scale-105" 
+                         alt="Main view">
+                </div>
+
+                <!-- Right Selection details and specifications sheet -->
+                <div class="lg:col-span-6 order-3 space-y-6">
+                    
+                    <!-- Brand info and heading row -->
+                    <div class="flex justify-between items-start">
+                        <div class="space-y-1">
+                            <span class="text-xs uppercase tracking-widest text-brandGold font-bold" id="detail-brand-label">BOULT</span>
+                            <h2 class="font-serif text-3xl font-extrabold text-stone-900 tracking-tight" id="detail-product-title">Boult Mirage</h2>
+                        </div>
+                        <!-- Share button -->
+                        <button onclick="shareProduct()" class="w-10 h-10 rounded-full border border-stone-200 flex items-center justify-center text-stone-500 hover:text-brandGold transition-all">
+                            <i class="fa-solid fa-share-nodes"></i>
+                        </button>
+                    </div>
+
+                    <!-- Pricing segment -->
+                    <div class="border-y border-stone-100 py-4 space-y-3">
+                        <div class="flex items-center gap-4">
+                            <span class="text-3xl font-bold text-stone-900" id="detail-price">₹2,800</span>
+                            <span class="text-sm text-stone-400 line-through" id="detail-original-price">₹9,999</span>
+                            <span class="bg-orange-500 text-white text-[10px] font-bold py-1 px-2.5 rounded-sm" id="detail-discount-tag">72% off</span>
+                        </div>
+                        <div class="text-[11px] text-stone-500 flex flex-col gap-1">
+                            <span>Inclusive of Tax</span>
+                            <span class="font-semibold text-stone-800">₹<span id="detail-exclusive-price">2,500</span> Exclusive of Tax</span>
+                        </div>
+                    </div>
+
+                    <!-- Product Highlights bullet points -->
+                    <div class="space-y-3">
+                        <h4 class="text-xs uppercase tracking-widest font-bold text-stone-700">Highlights</h4>
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-stone-600 text-xs pl-4 list-disc" id="detail-highlights">
+                            <!-- Injected dynamically -->
+                        </ul>
+                    </div>
+
+                    <!-- Interactive Variant Selection Panels -->
+                    <div class="space-y-4 pt-4 border-t border-stone-100 animate-fadeIn" id="detail-variants-container">
+                        
+                        <!-- Sizing selection -->
+                        <div class="space-y-2 hidden" id="detail-size-section">
+                            <span class="text-[11px] font-bold text-stone-600 tracking-wider uppercase block" id="size-label-title">Select Size</span>
+                            <div class="flex flex-wrap gap-2" id="size-options">
+                                <!-- Sizes injected dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Chain Strap toggle option -->
+                        <div class="space-y-2 hidden" id="detail-chain-strap-section">
+                            <span class="text-[11px] font-bold text-stone-600 tracking-wider uppercase block">Chain Strap Selection</span>
+                            <div class="flex gap-2" id="chain-strap-options">
+                                <!-- Yes, No buttons -->
+                            </div>
+                        </div>
+
+                        <!-- Color swatch selector circles -->
+                        <div class="space-y-2 hidden" id="detail-color-section">
+                            <span class="text-[11px] font-bold text-stone-600 tracking-wider uppercase block">Premium Color Tone</span>
+                            <div class="flex items-center gap-3" id="color-options">
+                                <!-- Swatch circles -->
+                            </div>
+                        </div>
+
+                        <!-- Warranty choices selector -->
+                        <div class="space-y-2 hidden" id="detail-warranty-section">
+                            <span class="text-[11px] font-bold text-stone-600 tracking-wider uppercase block">Complimentary Warranty Card</span>
+                            <div class="flex gap-2" id="warranty-options">
+                                <!-- Buttons -->
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Action Button Row -->
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-6 border-t border-stone-100">
+                        <!-- WhatsApp Direct Inquiry -->
+                        <button onclick="whatsappInquiry()" class="sm:col-span-2 border border-stone-200 py-3.5 flex items-center justify-center text-green-500 hover:bg-green-50 transition-all rounded-sm text-xl shadow-sm">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </button>
+                        <!-- Standard Cart Add -->
+                        <button onclick="addToCartFromDetail()" class="sm:col-span-5 border-2 border-stone-300 text-stone-800 hover:bg-stone-50 font-bold text-xs uppercase tracking-widest py-3.5 transition-all rounded-sm shadow-sm">
+                            Add To Bag
+                        </button>
+                        <!-- Buy Now Instantly -->
+                        <button onclick="buyNowFromDetail()" class="sm:col-span-5 bg-brandBrown text-white hover:bg-stone-800 font-bold text-xs uppercase tracking-widest py-3.5 transition-all rounded-sm shadow-md">
+                            Buy Now
+                        </button>
+                    </div>
+
+                    <!-- Detailed Specifications Segment -->
+                    <div class="pt-8 border-t border-stone-100">
+                        <h3 class="font-serif text-lg font-bold text-stone-900 mb-4 pb-2 border-b border-stone-100">Detailed Specifications</h3>
+                        <div class="overflow-hidden border border-stone-100 rounded-sm shadow-sm" id="detail-specs-table">
+                            <!-- Injected Table Rows -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<!-- Sliding sidebar shopping cart drawer -->
+<div id="cart-sidebar" class="fixed inset-0 z-50 invisible transition-all duration-300 pointer-events-none">
+    <div onclick="toggleCartDrawer()" class="absolute inset-0 bg-stone-900/40 opacity-0 transition-opacity duration-300 pointer-events-auto" id="cart-overlay"></div>
+    <div class="absolute right-0 top-0 h-full w-full max-w-md bg-[#FAF9F6] shadow-2xl overflow-y-auto custom-scrollbar transition-transform duration-300 translate-x-full pointer-events-auto flex flex-col justify-between" id="cart-content">
+        
+        <!-- Cart Top Header -->
+        <div class="p-6 border-b border-stone-200 bg-white flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-bag-shopping text-brandGold text-lg"></i>
+                <h2 class="font-serif text-xl font-bold text-stone-800">Your Luxury Selection</h2>
+            </div>
+            <button onclick="toggleCartDrawer()" class="text-stone-400 hover:text-stone-800 transition-all text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Scrollable items tray -->
+        <div class="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-4" id="cart-items-container">
+            <div class="text-center py-20 text-stone-400">
+                <i class="fa-regular fa-folder-open text-4xl mb-3 opacity-25"></i>
+                <p class="text-xs tracking-wider">Your luxury selection bag is empty.</p>
+            </div>
+        </div>
+
+        <!-- Checkout Pricing Segment -->
+        <div class="p-6 border-t border-stone-200 bg-white space-y-4">
+            <div class="flex justify-between items-center text-xs tracking-wider uppercase text-stone-500">
+                <span>Items Subtotal</span>
+                <span id="cart-subtotal" class="font-semibold text-stone-800">₹0</span>
+            </div>
+            <div class="flex justify-between items-center text-xs tracking-wider uppercase text-stone-500">
+                <span>Secure Courier Delivery</span>
+                <span class="text-green-600 font-semibold">FREE COMPLIMENTARY</span>
+            </div>
+            <div class="flex justify-between items-center border-t border-stone-100 pt-3">
+                <span class="font-serif font-bold text-stone-800 text-sm md:text-base">Order Total</span>
+                <span id="cart-grandtotal" class="font-bold text-brandRed text-lg">₹0</span>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="grid grid-cols-2 gap-2 pt-2">
+                <button onclick="clearCart()" class="border border-stone-200 hover:bg-stone-50 text-stone-500 text-[10px] uppercase tracking-widest font-bold py-3 transition-all rounded-sm">
+                    Clear Bag
+                </button>
+                <button onclick="triggerCheckout()" class="bg-brandBrown text-white hover:bg-black text-[10px] uppercase tracking-widest font-bold py-3 transition-all rounded-sm">
+                    Checkout Now
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- COMBINED AUTH (OTP REGISTRATION, LOGIN & ADMIN ACCESS) MODAL -->
+<div id="auth-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div onclick="toggleAuthModal()" class="absolute inset-0 bg-stone-900/60 backdrop-blur-sm"></div>
+    <div class="bg-white max-w-lg w-full max-h-[90vh] overflow-y-auto relative z-10 shadow-2xl border border-stone-200 rounded-sm p-6 space-y-6">
+        
+        <!-- Modal Tabs -->
+        <div class="flex border-b border-stone-200 text-xs uppercase font-bold tracking-wider">
+            <button onclick="switchAuthTab('login')" id="tab-btn-login" class="flex-1 py-3 border-b-2 border-brandBrown text-brandBrown text-center">
+                <i class="fa-solid fa-lock-open mr-1.5"></i>Login
+            </button>
+            <button onclick="switchAuthTab('register')" id="tab-btn-register" class="flex-1 py-3 border-b-2 border-transparent text-stone-400 text-center">
+                <i class="fa-solid fa-user-plus mr-1.5"></i>Create VIP
+            </button>
+            <button onclick="switchAuthTab('admin')" id="tab-btn-admin" class="flex-1 py-3 border-b-2 border-transparent text-amber-500 text-center">
+                <i class="fa-solid fa-crown mr-1.5"></i>Admin
+            </button>
+        </div>
+
+        <!-- 1. LOGIN TAB VIEW -->
+        <div id="auth-view-login" class="space-y-4">
+            <div class="text-center">
+                <h3 class="font-serif text-xl font-bold text-stone-950">Welcome Back</h3>
+                <p class="text-xs text-stone-500 mt-1">Verify with your OTP to step into the VIP Lounge</p>
+            </div>
+            
+            <div class="space-y-3">
+                <div>
+                    <label class="text-[10px] uppercase font-bold tracking-wider text-stone-500 block mb-1">Registered Mobile or Email ID</label>
+                    <input type="text" id="login-identifier" placeholder="e.g. 9913637090 or salman679786@gmail.com" 
+                           class="w-full text-xs p-3 border border-stone-300 rounded-sm outline-none focus:border-brandGold">
+                </div>
+                
+                <button onclick="requestLoginOtp()" id="login-otp-send-btn" class="w-full bg-brandBrown hover:bg-black text-white py-3 text-xs font-bold uppercase tracking-widest rounded-sm transition-all duration-300">
+                    Send Verification OTP
+                </button>
+            </div>
+        </div>
+
+        <!-- 2. REGISTER TAB VIEW -->
+        <div id="auth-view-register" class="space-y-4 hidden">
+            <div class="text-center">
+                <h3 class="font-serif text-xl font-bold text-stone-950">Pari Collection VIP Registration</h3>
+                <p class="text-[10px] text-stone-500 uppercase tracking-widest">Multi-Channel OTP Verification is Mandatory</p>
+            </div>
+
+            <div class="space-y-4 text-xs">
+                <!-- Name & Address -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-[10px] uppercase font-bold tracking-wider text-stone-500 block mb-1">Full Name</label>
+                        <input type="text" id="reg-name" placeholder="John Doe" class="w-full p-2.5 border border-stone-200 rounded-sm">
+                    </div>
+                    <div>
+                        <label class="text-[10px] uppercase font-bold tracking-wider text-stone-500 block mb-1">Mailing Address</label>
+                        <input type="text" id="reg-address" placeholder="Deesa, Gujarat, India" class="w-full p-2.5 border border-stone-200 rounded-sm">
+                    </div>
+                </div>
+
+                <!-- Contact & OTP Details -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div>
+                        <label class="text-[10px] uppercase font-bold tracking-wider text-stone-500 block mb-1">Mobile No.</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="reg-mobile" placeholder="10 Digits" class="w-full p-2.5 border border-stone-200 rounded-sm">
+                            <button id="btn-otp-mobile" onclick="sendOtpChannel('mobile')" class="bg-stone-800 text-white font-bold text-[10px] uppercase px-3 py-2 rounded-sm shrink-0">Verify</button>
+                        </div>
+                        <span id="badge-v-mobile" class="hidden text-green-600 text-[10px] font-bold mt-1"><i class="fa-solid fa-check-circle"></i> Verified</span>
+                    </div>
+                    <div>
+                        <label class="text-[10px] uppercase font-bold tracking-wider text-stone-500 block mb-1">WhatsApp No.</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="reg-whatsapp" placeholder="10 Digits" class="w-full p-2.5 border border-stone-200 rounded-sm">
+                            <button id="btn-otp-whatsapp" onclick="sendOtpChannel('whatsapp')" class="bg-stone-800 text-white font-bold text-[10px] uppercase px-3 py-2 rounded-sm shrink-0">Verify</button>
+                        </div>
+                        <span id="badge-v-whatsapp" class="hidden text-green-600 text-[10px] font-bold mt-1"><i class="fa-solid fa-check-circle"></i> Verified</span>
+                    </div>
+                    <div>
+                        <label class="text-[10px] uppercase font-bold tracking-wider text-stone-500 block mb-1">Email ID</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="reg-email" placeholder="Email Address" class="w-full p-2.5 border border-stone-200 rounded-sm">
+                            <button id="btn-otp-email" onclick="sendOtpChannel('email')" class="bg-stone-800 text-white font-bold text-[10px] uppercase px-3 py-2 rounded-sm shrink-0">Verify</button>
+                        </div>
+                        <span id="badge-v-email" class="hidden text-green-600 text-[10px] font-bold mt-1"><i class="fa-solid fa-check-circle"></i> Verified</span>
+                    </div>
+                </div>
+
+                <!-- Aadhaar Section -->
+                <div class="mt-2">
+                    <label class="text-[10px] uppercase font-bold tracking-wider text-stone-500 block mb-1">Aadhaar Card No (12 Digits)</label>
+                    <input type="text" id="reg-aadhaar-no" placeholder="XXXX XXXX XXXX" class="w-full p-2.5 border border-stone-200 rounded-sm mb-2">
+                    
+                    <div class="border-2 border-dashed border-stone-300 p-4 text-center rounded-sm relative bg-stone-50 hover:bg-stone-100 transition-colors">
+                        <input type="file" onchange="handleAadhaarUpload(this)" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                        <div id="aadhaar-drop-message">
+                            <i class="fa-solid fa-cloud-arrow-up text-2xl text-stone-400 mb-2"></i>
+                            <p class="text-[10px] text-stone-500 font-bold uppercase">Upload Aadhaar Document</p>
+                        </div>
+                        <div id="aadhaar-upload-preview" class="hidden flex flex-col items-center">
+                            <i class="fa-solid fa-file-circle-check text-green-500 text-2xl mb-1"></i>
+                            <span id="aadhaar-file-name" class="text-[10px] font-bold text-stone-700"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button id="register-submit-btn" disabled onclick="dispatchRegister()" class="w-full bg-stone-300 text-stone-600 cursor-not-allowed py-3 text-xs font-bold uppercase tracking-widest rounded-sm transition-all duration-300 mt-4">
+                Complete VIP Registration
+            </button>
+        </div>
+
+        <!-- 3. ADMIN ACCESS TAB VIEW (RE-LOCATED INSIDE MODAL FOR CORRECT TAB ACTION) -->
+        <div id="auth-view-admin" class="space-y-4 hidden animate-fadeIn">
+            <div class="text-center">
+                <h3 class="font-serif text-xl font-bold text-stone-950">Master Admin Portal</h3>
+                <p class="text-xs text-stone-500 mt-1">High-Security Encrypted Access</p>
+            </div>
+            
+            <div class="space-y-3" id="admin-credentials-section">
+                <div>
+                    <label class="text-[10px] uppercase font-bold tracking-wider text-stone-500 block mb-1">Admin Email ID</label>
+                    <input type="email" id="admin-login-email" placeholder="salman679786@gmail.com" class="w-full text-xs p-3 border border-stone-300 rounded-sm outline-none focus:border-brandGold">
+                </div>
+                <div>
+                    <label class="text-[10px] uppercase font-bold tracking-wider text-stone-500 block mb-1">Master Password</label>
+                    <input type="password" id="admin-login-pass" placeholder="••••••••••••" class="w-full text-xs p-3 border border-stone-300 rounded-sm outline-none focus:border-brandGold">
+                </div>
+                
+                <button onclick="verifyAdminCredentialsAndSendOtp()" class="w-full bg-stone-900 hover:bg-black text-white py-3 text-xs font-bold uppercase tracking-widest rounded-sm transition-all duration-300 shadow-md">
+                    Authenticate & Send OTP
+                </button>
+            </div>
+
+            <!-- Admin OTP Screen -->
+            <div class="space-y-3 hidden" id="admin-otp-section">
+                <div class="bg-green-50 text-green-700 p-3 text-[10px] font-bold uppercase tracking-wider text-center border border-green-200 rounded-sm">
+                    Credentials Verified! OTP sent to Email.
+                </div>
+                <div>
+                    <label class="text-[10px] uppercase font-bold tracking-wider text-stone-500 block mb-1">Enter Admin OTP</label>
+                    <input type="text" id="admin-login-otp-input" placeholder="4-Digit Code" class="w-full text-xl p-3 border border-stone-300 rounded-sm outline-none text-center font-black tracking-[0.5em] focus:border-amber-500">
+                </div>
+                <button onclick="confirmAdminOtp()" class="w-full bg-amber-500 hover:bg-amber-600 text-stone-950 py-3 text-xs font-bold uppercase tracking-widest rounded-sm transition-all duration-300 shadow-lg">
+                    Verify OTP & Login
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- PROFILE MODAL (MEMBER PORTAL DIALOG BOX - RESTORED FOR COMPLETED SYSTEM ACTION) -->
+<div id="profile-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div onclick="toggleProfileModal()" class="absolute inset-0 bg-stone-900/60 backdrop-blur-sm"></div>
+    <div class="bg-white max-w-md w-full relative z-10 shadow-2xl border border-stone-200 rounded-sm p-6 space-y-6">
+        <div class="text-center pb-4 border-b border-stone-100">
+            <span class="text-amber-500 text-3xl"><i class="fa-solid fa-gem"></i></span>
+            <h3 class="font-serif text-xl font-bold text-stone-900 mt-2" id="portal-user-name">Salman Khan</h3>
+            <span class="bg-stone-900 text-white text-[9px] font-bold tracking-widest uppercase px-2 py-0.5 rounded-full">VIP Prestige Member</span>
+        </div>
+        
+        <div class="space-y-3 text-xs">
+            <div class="flex justify-between border-b border-stone-50 pb-2">
+                <span class="text-stone-400 font-semibold uppercase tracking-wider">Mobile Number</span>
+                <span class="font-bold text-stone-800" id="portal-user-mobile">9913637090</span>
+            </div>
+            <div class="flex justify-between border-b border-stone-50 pb-2">
+                <span class="text-stone-400 font-semibold uppercase tracking-wider">WhatsApp Broadcast</span>
+                <span class="font-bold text-stone-800" id="portal-user-whatsapp">9913637090</span>
+            </div>
+            <div class="flex justify-between border-b border-stone-50 pb-2">
+                <span class="text-stone-400 font-semibold uppercase tracking-wider">Mailing Email</span>
+                <span class="font-bold text-stone-800" id="portal-user-email">salman679786@gmail.com</span>
+            </div>
+            <div class="flex justify-between border-b border-stone-50 pb-2">
+                <span class="text-stone-400 font-semibold uppercase tracking-wider">Aadhaar Authentication</span>
+                <span class="font-bold text-stone-800" id="portal-user-aadhaar">XXXX-XXXX-4509</span>
+            </div>
+            <div class="flex justify-between pb-2" id="portal-user-document-block">
+                <span class="text-stone-400 font-semibold uppercase tracking-wider">Uploaded Proof</span>
+                <span class="text-green-600 font-bold" id="portal-aadhaar-doc"><i class="fa-solid fa-file-circle-check"></i> Verified</span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-4 border-t border-stone-100">
+            <button onclick="toggleProfileModal()" class="border border-stone-200 hover:bg-stone-50 text-stone-600 text-xs font-bold uppercase py-3 rounded-sm transition-all">Close</button>
+            <button onclick="dispatchLogout()" class="bg-brandRed text-white hover:bg-red-700 text-xs font-bold uppercase py-3 rounded-sm transition-all shadow-md">Logout Session</button>
+        </div>
+    </div>
+</div>
+
+<!-- API ASSISTANT MODAL (RESTORED TO DETECT CREDENTIAL FAILURES) -->
+<div id="api-assistant-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div onclick="toggleApiAssistantModal()" class="absolute inset-0 bg-stone-900/60 backdrop-blur-sm"></div>
+    <div class="bg-white max-w-md w-full relative z-10 shadow-2xl border-2 border-amber-500 rounded-sm p-6 text-center space-y-5">
+        <span class="text-amber-500 text-4xl"><i class="fa-solid fa-triangle-exclamation"></i></span>
+        <h3 class="font-serif text-lg font-bold text-stone-900">API Connection Keys Required</h3>
+        <p class="text-xs text-stone-500 leading-relaxed">
+            Your system is trying to send a live Email or SMS but valid API credentials were not found. Connect your keys in the Admin Dashboard or switch to Simulation mode.
+        </p>
+        <div class="grid grid-cols-2 gap-3 pt-3">
+            <button onclick="switchFromSimToRealInline()" class="border border-stone-200 hover:bg-stone-50 text-stone-600 text-xs font-bold py-3 uppercase rounded-sm">Link API Keys</button>
+            <button onclick="setApiMode('simulated'); toggleApiAssistantModal();" class="bg-amber-500 hover:bg-amber-600 text-stone-950 text-xs font-bold py-3 uppercase rounded-sm">Simulation Mode</button>
+        </div>
+    </div>
+</div>
+
+<!-- TRANSACTIONS CHECKOUT SUCCESS MODAL -->
+<div id="checkout-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div onclick="toggleCheckoutModal()" class="absolute inset-0 bg-stone-900/60 backdrop-blur-sm"></div>
+    <div class="bg-white max-w-md w-full relative z-10 shadow-2xl border border-stone-200 rounded-sm p-8 text-center space-y-6">
+        <div class="w-16 h-16 bg-green-50 text-green-600 rounded-full flex items-center justify-center mx-auto text-3xl">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div class="space-y-2">
+            <h3 class="font-serif text-2xl font-bold text-stone-900">Order Placed Successfully!</h3>
+            <p class="text-xs text-stone-500 leading-relaxed">
+                Thank you for purchasing from Pari Collection. Your order details have been recorded on Salman's Master Dashboard.
+            </p>
+        </div>
+        <div class="bg-stone-50 p-4 border border-stone-200 rounded-sm text-left space-y-2">
+            <p class="text-xs font-bold text-stone-700">Next Action Steps:</p>
+            <ul class="text-[11px] text-stone-500 space-y-1 list-disc pl-4">
+                <li>Your order has been forwarded to Deesa dispatch hub.</li>
+                <li>Verify dispatch status anytime from your profile or WhatsApp us.</li>
+            </ul>
+        </div>
+        <button onclick="toggleCheckoutModal()" class="w-full bg-brandBrown hover:bg-black text-white text-xs font-bold uppercase tracking-widest py-3.5 transition-all rounded-sm shadow-md">
+            Continue Shopping
+        </button>
+    </div>
+</div>
+
+<!-- LIVE OTP DISPATCH SECURE SCREEN -->
+<div id="otp-verification-dialog" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeOtpVerificationDialog()" class="absolute inset-0 bg-stone-900/60 backdrop-blur-sm"></div>
+    <div class="bg-white max-w-sm w-full relative z-10 shadow-2xl border border-stone-200 rounded-sm p-6 space-y-5">
+        <div class="text-center">
+            <span class="text-brandBrown text-3xl"><i class="fa-solid fa-shield-halved"></i></span>
+            <h4 class="font-serif text-lg font-bold text-stone-900 mt-2">Enter Verification Code</h4>
+            <p id="otp-channel-instructions" class="text-xs text-stone-400 mt-1">Verification code sent to your active channel.</p>
+        </div>
+
+        <div id="simulation-otp-notifier" class="bg-amber-50 border border-amber-200 text-amber-800 text-[11px] p-3 rounded-sm leading-relaxed text-center">
+            <p id="system-otp-display">Simulated OTP Delivery Mode Active.</p>
+        </div>
+
+        <div id="otp-sending-spinner" class="hidden flex flex-col items-center py-4 space-y-2">
+            <div class="w-6 h-6 border-2 border-brandBrown border-t-transparent rounded-full animate-spin"></div>
+            <p class="text-[10px] uppercase font-bold text-stone-400 tracking-wider">Delivering via secure gateway...</p>
+        </div>
+
+        <input type="text" id="verification-dialog-input" placeholder="4-Digit Code" class="w-full text-2xl p-3 border border-stone-300 rounded-sm outline-none text-center font-black tracking-[0.5em] focus:border-brandGold">
+
+        <div class="grid grid-cols-2 gap-3">
+            <button onclick="closeOtpVerificationDialog()" class="border border-stone-200 hover:bg-stone-50 text-stone-600 text-xs font-bold py-3 uppercase rounded-sm">Cancel</button>
+            <button onclick="confirmDialogOtp()" class="bg-brandBrown hover:bg-black text-white text-xs font-bold py-3 uppercase rounded-sm shadow-md">Verify OTP</button>
+        </div>
+    </div>
+</div>
+
+<!-- PARI COLLECTION ADMIN DASHBOARD -->
+<div id="admin-dashboard-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div onclick="toggleAdminDashboardModal()" class="absolute inset-0 bg-stone-900/80 backdrop-blur-sm"></div>
+    <div class="bg-stone-950 text-stone-200 max-w-5xl w-full max-h-[92vh] overflow-y-auto relative z-10 shadow-2xl border border-amber-500/30 rounded-sm flex flex-col md:flex-row font-sans">
+        
+        <!-- Admin Sidebar Nav -->
+        <div class="w-full md:w-1/4 bg-stone-900 p-6 border-r border-stone-800 flex flex-col justify-between">
+            <div>
+                <div class="flex items-center gap-2 text-amber-500 mb-8 pb-3 border-b border-stone-800">
+                    <i class="fa-solid fa-user-shield text-2xl"></i>
+                    <div>
+                        <h3 class="font-serif text-sm font-bold text-white uppercase tracking-wider">Salman's Hub</h3>
+                        <p class="text-[9px] text-stone-400 font-semibold tracking-widest uppercase">Pari Master Admin</p>
+                    </div>
+                </div>
+                <!-- Nav Tabs -->
+                <nav class="space-y-1.5 text-xs font-semibold uppercase tracking-wider">
+                    <button onclick="switchAdminTab('orders')" id="adm-tab-orders" class="w-full text-left p-3 rounded-sm bg-amber-500/10 text-amber-400 border-l-2 border-amber-500 flex items-center justify-between">
+                        <span><i class="fa-solid fa-receipt mr-2.5"></i> Orders Received</span>
+                        <span id="adm-badge-orders" class="bg-amber-500 text-stone-950 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">0</span>
+                    </button>
+                    <button onclick="switchAdminTab('otps')" id="adm-tab-otps" class="w-full text-left p-3 rounded-sm text-stone-400 hover:text-white flex items-center justify-between">
+                        <span><i class="fa-solid fa-shield-halved mr-2.5"></i> OTP Logs</span>
+                        <span id="adm-badge-otps" class="bg-stone-800 text-stone-300 text-[10px] font-semibold px-1.5 py-0.5 rounded-full">0</span>
+                    </button>
+                    <button onclick="switchAdminTab('stock')" id="adm-tab-stock" class="w-full text-left p-3 rounded-sm text-stone-400 hover:text-white flex items-center justify-between">
+                        <span><i class="fa-solid fa-boxes-stacked mr-2.5"></i> Stock & Catalog</span>
+                        <span id="adm-badge-stock" class="bg-stone-800 text-stone-300 text-[10px] font-semibold px-1.5 py-0.5 rounded-full">30</span>
+                    </button>
+                    <button onclick="switchAdminTab('gateways')" id="adm-tab-gateways" class="w-full text-left p-3 rounded-sm text-stone-400 hover:text-white flex items-center justify-between">
+                        <span><i class="fa-solid fa-gears mr-2.5"></i> API Gateways</span>
+                        <span class="text-[9px] text-green-500 font-bold"><i class="fa-solid fa-circle-check"></i></span>
+                    </button>
+                </nav>
+            </div>
+            
+            <div class="mt-8 pt-4 border-t border-stone-800 text-[10px] text-stone-500">
+                <p>Logged as: <span class="text-stone-300 font-bold">salman679786@gmail.com</span></p>
+                <button onclick="toggleAdminDashboardModal()" class="mt-4 w-full bg-stone-800 hover:bg-stone-700 text-white py-2 font-bold uppercase tracking-wider rounded-sm transition-all">Close Panel</button>
+            </div>
+        </div>
+
+        <!-- Admin Content Panels -->
+        <div class="flex-1 p-6 md:p-8 overflow-y-auto custom-scrollbar" style="max-height: 92vh;">
+            
+            <!-- TAB 1: ORDERS RECEIVED -->
+            <div id="admin-view-orders" class="space-y-6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-4 border-b border-stone-800">
+                    <div>
+                        <h4 class="font-serif text-xl font-bold text-white">Direct Customer Orders</h4>
+                        <p class="text-xs text-stone-400 mt-1">Live simulated shopping cart checkout orders registered via Deesa hub</p>
+                    </div>
+                    <button onclick="clearAllOrders()" class="bg-red-950 hover:bg-red-900 text-red-300 text-[10px] font-bold uppercase tracking-widest px-3.5 py-2 border border-red-900 rounded-sm transition-all">
+                        <i class="fa-solid fa-trash-can mr-1.5"></i> Clear All Orders
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead>
+                            <tr class="border-b border-stone-800 text-stone-400 uppercase tracking-wider text-[10px] font-bold">
+                                <th class="pb-3">Order ID</th>
+                                <th class="pb-3">Customer</th>
+                                <th class="pb-3">Item Details</th>
+                                <th class="pb-3 text-right">Price</th>
+                                <th class="pb-3 text-center">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-orders-table-body" class="divide-y divide-stone-900 font-medium">
+                            <!-- Injected dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 2: OTP AUDIT LOGS -->
+            <div id="admin-view-otps" class="space-y-6 hidden">
+                <div class="flex justify-between items-center pb-4 border-b border-stone-800">
+                    <div>
+                        <h4 class="font-serif text-xl font-bold text-white">Live OTP Dispatch Audit Log</h4>
+                        <p class="text-xs text-stone-400 mt-1">Monitor all SMS and Email OTP verification metrics sent by clients</p>
+                    </div>
+                    <button onclick="clearAllOtpLogs()" class="bg-stone-900 hover:bg-stone-800 text-stone-300 text-[10px] font-bold uppercase tracking-widest px-3.5 py-2 rounded-sm transition-all">
+                        <i class="fa-solid fa-trash-can mr-1.5"></i> Clear Logs
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead>
+                            <tr class="border-b border-stone-800 text-stone-400 uppercase tracking-wider text-[10px] font-bold">
+                                <th class="pb-3">Timestamp</th>
+                                <th class="pb-3">Recipient Address</th>
+                                <th class="pb-3 text-center">Channel</th>
+                                <th class="pb-3 text-center">OTP Code</th>
+                                <th class="pb-3 text-right">Delivery Mode</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-otps-table-body" class="divide-y divide-stone-900">
+                            <!-- Injected dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 3: STOCK & CATALOG MANAGER -->
+            <div id="admin-view-stock" class="space-y-6 hidden">
+                <div>
+                    <h4 class="font-serif text-xl font-bold text-white">Stock & Inventory Controller</h4>
+                    <p class="text-xs text-stone-400 mt-1">Directly control pricing margins and mock inventory levels for all 30 premium items</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="admin-stock-grid-container">
+                    <!-- Injected dynamically -->
+                </div>
+            </div>
+
+            <!-- TAB 4: API GATEWAY CONFIGURATION -->
+            <div id="admin-view-gateways" class="space-y-6 hidden">
+                <div>
+                    <h4 class="font-serif text-xl font-bold text-white">Gateway & API Connection Keys</h4>
+                    <p class="text-xs text-stone-400 mt-1">Manage private EmailJS, Fast2SMS keys, and Custom Webhooks safely</p>
+                </div>
+                
+                <div class="bg-stone-900 border border-stone-800 p-5 space-y-4 rounded-sm">
+                    <div class="space-y-2">
+                        <label class="text-[10px] uppercase font-bold tracking-wider text-amber-500 block">Active Mode Switcher</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="setApiMode('simulated')" id="adm-mode-simulated-btn" class="py-2.5 text-xs font-bold uppercase tracking-wider border rounded-sm transition-all">
+                                Simulation Mode
+                            </button>
+                            <button onclick="setApiMode('live')" id="adm-mode-live-btn" class="py-2.5 text-xs font-bold uppercase tracking-wider border rounded-sm transition-all">
+                                Live Production
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Email Credentials (EmailJS) -->
+                    <div class="space-y-2 pt-4 border-t border-stone-800 text-stone-900">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] uppercase font-bold tracking-wider text-amber-500">1. Email Delivery Gateway (EmailJS)</span>
+                            <span class="text-[9px] text-green-500 font-semibold uppercase"><i class="fa-solid fa-circle-check"></i> Activated</span>
+                        </div>
+                        <input type="text" id="adm-config-emailjs-public" placeholder="EmailJS Public Key" class="w-full text-xs p-3 rounded-sm bg-stone-100 border-none outline-none">
+                        <input type="text" id="adm-config-emailjs-service" placeholder="EmailJS Service ID" class="w-full text-xs p-3 rounded-sm bg-stone-100 border-none outline-none">
+                        <input type="text" id="adm-config-emailjs-template" placeholder="EmailJS Template ID" class="w-full text-xs p-3 rounded-sm bg-stone-100 border-none outline-none">
+                    </div>
+
+                    <!-- SMS Credentials (Fast2SMS) -->
+                    <div class="space-y-2 pt-4 border-t border-stone-800 text-stone-900">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] uppercase font-bold tracking-wider text-amber-500">2. SMS Delivery Gateway (Fast2SMS API)</span>
+                            <a href="https://www.fast2sms.com" target="_blank" class="text-[9px] underline text-blue-400 hover:text-blue-300">Fast2SMS Portal</a>
+                        </div>
+                        <input type="text" id="adm-config-fast2sms" placeholder="Fast2SMS API Key" class="w-full text-xs p-3 rounded-sm bg-stone-100 border-none outline-none">
+                    </div>
+
+                    <!-- Advanced Webhook SMS Gateway configuration -->
+                    <div class="space-y-2 pt-4 border-t border-stone-800 text-stone-900">
+                        <span class="text-[10px] uppercase font-bold tracking-wider text-amber-500 block">3. Custom Webhook SMS URL</span>
+                        <input type="text" id="adm-config-custom-sms" placeholder="e.g. https://api.gateway.com/send?to={mobile}&msg=OTP:{otp}" class="w-full text-xs p-3 rounded-sm bg-stone-100 border-none outline-none">
+                    </div>
+
+                    <div class="pt-4">
+                        <button onclick="saveAdminApiSettings()" class="w-full bg-amber-500 hover:bg-amber-600 text-stone-950 font-bold text-xs uppercase tracking-widest py-3 transition-all rounded-sm shadow-lg">
+                            <i class="fa-solid fa-floppy-disk mr-2"></i> Save Gateway Configuration
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Beautiful Floating Toast Alert Notification system -->
+<div id="toast-notif" class="fixed bottom-6 right-6 bg-stone-900 text-stone-100 px-6 py-4 border border-amber-500/30 z-50 shadow-2xl transition-all duration-300 transform translate-y-20 opacity-0 pointer-events-none flex items-center space-x-3 text-xs rounded-sm">
+    <i class="fa-solid fa-bell text-amber-500"></i>
+    <span id="toast-msg">Notification Message</span>
+</div>
+
+<!-- Premium Luxury Footer -->
+<footer class="bg-stone-950 text-stone-400 py-12 px-6 border-t border-stone-800 mt-12 text-center text-xs tracking-wider uppercase space-y-4">
+    <p>© 2026 Pari Collection. Designed & Curated for Ultimate Luxury Gifting.</p>
+    <p class="text-[10px] text-stone-600">Secure multi-channel gateway & biometric simulation integrated.</p>
+</footer>
+
+<!-- COMPLETE PORTAL LOGIC PROGRAM -->
+<script>
+    // State management variables initialization
+    let activeView = "home";
+    let activeCategory = "All";
+    let currentSelectedProduct = null;
+    let selectedImageIndex = 0;
+    let cart = [];
+    let searchFilterQuery = "";
+
+    // OTP verification parameters
+    let authActiveTab = "login";
+    let verifiedChannels = { mobile: false, whatsapp: false, email: false };
+    let tempRegAadhaarUploaded = false;
+    let tempRegAadhaarFileName = "";
+    
+    let pendingOtpTarget = ""; 
+    let pendingOtpChannel = ""; 
+    let currentSystemGeneratedOtp = null;
+
+    // Database structure configuration
+    let registeredUsers = JSON.parse(localStorage.getItem('pari_registered_users')) || {
+        "9913637090": {
+            name: "Salman Khan",
+            address: "Deesa, Banaskantha, Gujarat - 385535",
+            mobile: "9913637090",
+            whatsapp: "9913637090",
+            email: "salman679786@gmail.com",
+            aadhaarNo: "542389124509"
+        }
+    };
+    let currentUser = null; 
+
+    let adminOrders = JSON.parse(localStorage.getItem('pari_admin_orders')) || [
+        { id: "PARI-ORD-7001", customer: "Aayush Sharma", item: "Boult Mirage AMOLED Watch (Tan, Leather)", price: 2800, status: "Delivered", date: "2026-06-01 12:44" },
+        { id: "PARI-ORD-7002", customer: "Jayesh Patel", item: "Rolex Oyster Perpetual Cosmograph", price: 18500, status: "Pending Dispatch", date: "2026-06-02 09:12" }
+    ];
+
+    let adminOtpLogs = JSON.parse(localStorage.getItem('pari_admin_otp_logs')) || [
+        { timestamp: "2026-06-02 10:25:44", recipient: "salman679786@gmail.com", channel: "email", otp: "4820", mode: "Live (EmailJS)" },
+        { timestamp: "2026-06-02 10:29:12", recipient: "9913637090", channel: "mobile", otp: "8590", mode: "Simulated Alert" }
+    ];
+
+    // Inventory status checking
+    let adminStockLevels = JSON.parse(localStorage.getItem('pari_admin_stock')) || {};
+    PRODUCTS_DATA.forEach(p => {
+        if (!adminStockLevels[p.id]) {
+            adminStockLevels[p.id] = { qty: Math.floor(Math.random() * 12) + 3, active: true };
+        }
+    });
+
+    // API variables configuration setup
+    let savedPublic = localStorage.getItem('pari_emailjs_public');
+    let savedTemplate = localStorage.getItem('pari_emailjs_template');
+    let savedService = localStorage.getItem('pari_emailjs_service');
+    let apiConfig = {
+        mode: localStorage.getItem('pari_api_mode') || 'live', 
+        emailjs_public_key: (savedPublic && savedPublic !== "") ? savedPublic : 'ANatFUuQklWh600gD',
+        emailjs_service_id: (savedService && savedService !== "") ? savedService : 'service_1ssAnsari786',
+        emailjs_template_id: (savedTemplate && savedTemplate !== "") ? savedTemplate : 'template_a1trfio',
+        fast2sms_key: localStorage.getItem('pari_fast2sms_key') || '',
+        custom_sms_url: localStorage.getItem('pari_custom_sms_url') || ''
+    };
+
+    let detailSelectedChain = "";
+    let detailSelectedColor = "";
+    let detailSelectedWarranty = "";
+    let detailSelectedSize = "";
+
+    // DOM selection parameters
+    const homeView = document.getElementById('home-view');
+    const productDetailView = document.getElementById('product-detail-view');
+    const cartSidebar = document.getElementById('cart-sidebar');
+    const cartOverlay = document.getElementById('cart-overlay');
+    const cartContent = document.getElementById('cart-content');
+    const cartBadge = document.getElementById('cart-badge');
+    const cartItemsContainer = document.getElementById('cart-items-container');
+    const cartSubtotal = document.getElementById('cart-subtotal');
+    const cartGrandtotal = document.getElementById('cart-grandtotal');
+    const checkoutModal = document.getElementById('checkout-modal');
+    const profileModal = document.getElementById('profile-modal');
+    const authModal = document.getElementById('auth-modal');
+    const toastNotif = document.getElementById('toast-notif');
+    const toastMsg = document.getElementById('toast-msg');
+
+    // Startup system routine
+    window.onload = function() {
+        renderSliders();
+        renderStandardGrid();
+        updateCartDisplay();
+        updateAuthDotIndicator();
+        updateAdminPanelStatus(); 
+        initAdminApiSettingsForm();
+    }
+
+    // Scroll to products anchor
+    function scrollToCollection() {
+        document.getElementById('catalog-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Filter by categories row click
+    function filterCategory(categoryName) {
+        activeCategory = categoryName;
+        
+        const navButtons = document.querySelectorAll('nav button');
+        navButtons.forEach(btn => {
+            btn.classList.remove('active-category-btn');
+        });
+
+        let mappedId = "cat-all";
+        if (categoryName !== "All") {
+            mappedId = "cat-" + categoryName.toLowerCase().replace(/\s+/g, "");
+        }
+        const targetBtn = document.getElementById(mappedId);
+        if (targetBtn) {
+            targetBtn.classList.add('active-category-btn');
+        }
+
+        navigateTo('home');
+        renderStandardGrid();
+        scrollToCollection();
+    }
+
+    // Horizontal slider scroll mechanism
+    function scrollSlider(id, direction) {
+        const slider = document.getElementById(id);
+        const scrollAmount = direction * 300;
+        slider.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+    }
+
+    // Horizontal sliders lists loading
+    function renderSliders() {
+        const row1 = document.getElementById('row-1');
+        const row2 = document.getElementById('row-2');
+
+        const smartWatches = PRODUCTS_DATA.filter(p => p.category === "Smart Watches");
+        row1.innerHTML = smartWatches.map(p => getHorizontalCardHTML(p)).join('');
+
+        const traditionalWatches = PRODUCTS_DATA.filter(p => p.category === "Watches");
+        row2.innerHTML = traditionalWatches.map(p => getHorizontalCardHTML(p)).join('');
+    }
+
+    // Card styling template
+    function getHorizontalCardHTML(p) {
+        return `
+            <div class="min-w-[240px] max-w-[240px] bg-white border border-stone-200 p-4 relative group snap-start rounded-sm hover:shadow-md transition-all-300">
+                <span class="absolute top-3 left-3 bg-orange-500 text-white text-[9px] font-bold py-1 px-2 z-10 rounded-sm">${p.discount}% off</span>
+                <div class="aspect-square bg-stone-50 overflow-hidden relative mb-4 cursor-pointer rounded-sm" onclick="viewProductDetail('${p.id}')">
+                    <img src="${p.image}" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="space-y-1">
+                    <span class="text-[9px] uppercase tracking-widest text-stone-400 font-bold block">${p.brand}</span>
+                    <h5 class="text-xs font-bold text-stone-800 line-clamp-1 hover:text-brandGold transition-colors cursor-pointer" onclick="viewProductDetail('${p.id}')">${p.title}</h5>
+                    <div class="flex items-center gap-2 pt-1">
+                        <span class="text-xs font-bold text-stone-900">₹${p.price.toLocaleString()}</span>
+                        <span class="text-[10px] text-stone-400 line-through">₹${p.originalPrice.toLocaleString()}</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 mt-4">
+                    <button onclick="addToBag('${p.id}')" class="border border-stone-200 hover:bg-stone-50 py-1.5 text-[9px] uppercase font-bold tracking-wider text-stone-700 rounded-sm">Add</button>
+                    <button onclick="buyNowInstant('${p.id}')" class="bg-brandBrown hover:bg-black text-white py-1.5 text-[9px] uppercase font-bold tracking-wider rounded-sm">Buy Now</button>
+                </div>
+            </div>
+        `;
+    }
+
+    // Grid population logic
+    function renderStandardGrid() {
+        const grid = document.getElementById('general-catalog-grid');
+        let filtered = PRODUCTS_DATA;
+
+        if (activeCategory !== 'All') {
+            filtered = filtered.filter(p => p.category.toLowerCase() === activeCategory.toLowerCase());
+        }
+
+        if (searchFilterQuery.trim() !== "") {
+            filtered = filtered.filter(p => 
+                p.title.toLowerCase().includes(searchFilterQuery) ||
+                p.brand.toLowerCase().includes(searchFilterQuery) ||
+                p.category.toLowerCase().includes(searchFilterQuery)
+            );
+        }
+
+        if (filtered.length === 0) {
+            grid.innerHTML = `
+                <div class="col-span-full text-center py-16 text-stone-400">
+                    <i class="fa-solid fa-clock-rotate-left text-3xl mb-3 opacity-25"></i>
+                    <p class="text-xs font-medium tracking-wide">No premium objects found matching your search.</p>
+                </div>
+            `;
+            return;
+        }
+
+        grid.innerHTML = filtered.map(p => {
+            const stockInfo = adminStockLevels[p.id] || { qty: 5, active: true };
+            const isOutOfStock = stockInfo.qty === 0 || !stockInfo.active;
+            
+            return `
+                <div class="bg-white border border-stone-200 p-4 relative group hover:shadow-md transition-all-300 rounded-sm ${isOutOfStock ? 'opacity-70' : ''}">
+                    <span class="absolute top-3 left-3 bg-orange-500 text-white text-[9px] font-bold py-1 px-2 z-10 rounded-sm">${p.discount}% off</span>
+                    ${isOutOfStock ? `<span class="absolute top-3 right-3 bg-stone-900 text-white text-[9px] font-bold py-1 px-2 z-10 rounded-sm uppercase tracking-widest">Sold Out</span>` : ''}
+                    <div class="aspect-square bg-stone-50 overflow-hidden relative mb-4 cursor-pointer rounded-sm" onclick="viewProductDetail('${p.id}')">
+                        <img src="${p.image}" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="space-y-1">
+                        <span class="text-[9px] uppercase tracking-widest text-stone-400 font-bold block">${p.brand}</span>
+                        <h5 class="text-xs font-bold text-stone-800 line-clamp-1 hover:text-brandGold transition-colors cursor-pointer" onclick="viewProductDetail('${p.id}')">${p.title}</h5>
+                        <div class="flex items-center gap-2 pt-1">
+                            <span class="text-xs font-bold text-stone-900">₹${p.price.toLocaleString()}</span>
+                            <span class="text-[10px] text-stone-400 line-through">₹${p.originalPrice.toLocaleString()}</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 mt-4">
+                        <button onclick="${isOutOfStock ? 'showToast(\'Out of Stock\')' : `addToBag('${p.id}')`}" class="border border-stone-200 hover:bg-stone-50 py-2 text-[10px] uppercase font-bold tracking-wider text-stone-700 rounded-sm ${isOutOfStock ? 'cursor-not-allowed text-stone-400 bg-stone-50' : ''}" ${isOutOfStock ? 'disabled' : ''}>Add</button>
+                        <button onclick="${isOutOfStock ? 'showToast(\'Out of Stock\')' : `buyNowInstant('${p.id}')`}" class="bg-brandBrown hover:bg-black text-white py-2 text-[10px] uppercase font-bold tracking-wider rounded-sm ${isOutOfStock ? 'cursor-not-allowed bg-stone-300 text-stone-500' : ''}" ${isOutOfStock ? 'disabled' : ''}>Buy Now</button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function handleSearch(val) {
+        searchFilterQuery = val.toLowerCase().trim();
+        renderStandardGrid();
+    }
+
+    function navigateTo(target) {
+        activeView = target;
+        if (target === "home") {
+            homeView.classList.remove('hidden');
+            productDetailView.classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (target === "detail") {
+            homeView.classList.add('hidden');
+            productDetailView.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+
+    // Detail product rendering engine
+    function viewProductDetail(productId) {
+        const p = PRODUCTS_DATA.find(prod => prod.id === productId);
+        if (!p) return;
+
+        currentSelectedProduct = p;
+        selectedImageIndex = 0;
+
+        detailSelectedChain = p.options.chainStrap ? p.options.chainStrap[0] : "";
+        detailSelectedColor = p.options.color ? p.options.color[0] : "";
+        detailSelectedWarranty = p.options.warranty ? p.options.warranty[0] : "";
+        detailSelectedSize = p.options.size ? p.options.size[0] : "";
+
+        document.getElementById('detail-breadcrumb-brand').textContent = p.brand;
+        document.getElementById('detail-breadcrumb-title').textContent = p.title;
+
+        document.getElementById('detail-brand-label').textContent = p.brand;
+        document.getElementById('detail-product-title').textContent = p.title;
+        document.getElementById('detail-main-img').src = p.gallery[0];
+
+        document.getElementById('detail-price').textContent = `₹${p.price.toLocaleString()}`;
+        document.getElementById('detail-original-price').textContent = `₹${p.originalPrice.toLocaleString()}`;
+        document.getElementById('detail-discount-tag').textContent = `${p.discount}% off`;
+        document.getElementById('detail-exclusive-price').textContent = `${p.exclusivePrice.toLocaleString()}`;
+
+        const thumbnailContainer = document.getElementById('detail-thumbnail-list');
+        thumbnailContainer.innerHTML = p.gallery.map((imgUrl, idx) => `
+            <div onclick="selectDetailImage(${idx})" 
+                 class="w-14 h-14 border cursor-pointer bg-stone-50 flex items-center justify-center p-1 rounded-sm shrink-0 transition-all ${idx === 0 ? 'border-brandGold' : 'border-stone-200 hover:border-brandGold'}"
+                 id="thumb-${idx}">
+                <img src="${imgUrl}" class="w-full h-full object-contain">
+            </div>
+        `).join('');
+
+        const highlightsContainer = document.getElementById('detail-highlights');
+        highlightsContainer.innerHTML = p.highlights.map(h => `
+            <li class="hover:text-stone-900 transition-colors">${h}</li>
+        `).join('');
+
+        renderVariantOptions(p);
+
+        const specsContainer = document.getElementById('detail-specs-table');
+        let specsHTML = "";
+        Object.entries(p.specs).forEach(([key, value]) => {
+            specsHTML += `
+                <div class="grid grid-cols-1 md:grid-cols-4 border-b border-stone-100 last:border-0">
+                    <div class="md:col-span-1 bg-stone-50 p-3 text-[10px] uppercase font-bold text-stone-500 tracking-wider flex items-center">
+                        ${key}
+                    </div>
+                    <div class="md:col-span-3 p-3 text-xs text-stone-600 leading-relaxed font-medium">
+                        ${value}
+                    </div>
+                </div>
+            `;
+        });
+        specsContainer.innerHTML = specsHTML;
+
+        navigateTo('detail');
+    }
+
+    function selectDetailImage(index) {
+        if (!currentSelectedProduct) return;
+        selectedImageIndex = index;
+        document.getElementById('detail-main-img').src = currentSelectedProduct.gallery[index];
+
+        const totalImages = currentSelectedProduct.gallery.length;
+        for (let i = 0; i < totalImages; i++) {
+            const thumb = document.getElementById(`thumb-${i}`);
+            if (thumb) {
+                if (i === index) {
+                    thumb.classList.add('border-brandGold');
+                    thumb.classList.remove('border-stone-200');
+                } else {
+                    thumb.classList.remove('border-brandGold');
+                    thumb.classList.add('border-stone-200');
+                }
+            }
+        }
+    }
+
+    // Variants rendering engine
+    function renderVariantOptions(p) {
+        const sizeSection = document.getElementById('detail-size-section');
+        const sizeContainer = document.getElementById('size-options');
+        const sizeLabelTitle = document.getElementById('size-label-title');
+        
+        if (p.options.size && p.options.size.length > 0) {
+            sizeSection.classList.remove('hidden');
+            
+            if (p.category === "Footwear") {
+                sizeLabelTitle.textContent = "Select UK Shoe Size";
+            } else if (p.category === "Gift Items") {
+                sizeLabelTitle.textContent = "Custom Size Gifting Options";
+            } else {
+                sizeLabelTitle.textContent = "Model Variant";
+            }
+
+            sizeContainer.innerHTML = p.options.size.map(val => `
+                <button onclick="setDetailVariant('size', '${val}')" 
+                        class="px-4 py-2 border border-stone-200 text-xs font-semibold rounded-sm transition-all text-stone-600 hover:border-stone-400 ${val === detailSelectedSize ? 'variant-active' : ''}">
+                    ${val}
+                </button>
+            `).join('');
+        } else {
+            sizeSection.classList.add('hidden');
+        }
+
+        const chainSection = document.getElementById('detail-chain-strap-section');
+        const chainContainer = document.getElementById('chain-strap-options');
+        if (p.options.chainStrap && p.options.chainStrap.length > 0) {
+            chainSection.classList.remove('hidden');
+            chainContainer.innerHTML = p.options.chainStrap.map(val => `
+                <button onclick="setDetailVariant('chain', '${val}')" 
+                        class="px-5 py-2 border border-stone-200 text-xs font-semibold rounded-sm transition-all text-stone-600 hover:border-stone-400 ${val === detailSelectedChain ? 'variant-active' : ''}">
+                    ${val}
+                </button>
+            `).join('');
+        } else {
+            chainSection.classList.add('hidden');
+        }
+
+        const colorSection = document.getElementById('detail-color-section');
+        const colorContainer = document.getElementById('color-options');
+        if (p.options.color && p.options.color.length > 0) {
+            colorSection.classList.remove('hidden');
+            colorContainer.innerHTML = p.options.color.map((val, idx) => {
+                const hex = p.options.colorHex ? (p.options.colorHex[idx] || "#CCCCCC") : "#CCCCCC";
+                const isSelected = val === detailSelectedColor;
+                return `
+                    <button onclick="setDetailVariant('color', '${val}')" 
+                            title="${val}"
+                            class="w-8 h-8 rounded-full border-2 transition-all duration-200 flex items-center justify-center ${isSelected ? 'border-brandBrown scale-110' : 'border-stone-200 hover:border-stone-400'}" 
+                            style="background-color: ${hex}">
+                        ${isSelected ? '<i class="fa-solid fa-check text-[10px] text-white mix-blend-difference"></i>' : ''}
+                    </button>
+                `;
+            }).join('');
+        } else {
+            colorSection.classList.add('hidden');
+        }
+
+        const warrantySection = document.getElementById('detail-warranty-section');
+        const warrantyContainer = document.getElementById('warranty-options');
+        if (p.options.warranty && p.options.warranty.length > 0) {
+            warrantySection.classList.remove('hidden');
+            warrantyContainer.innerHTML = p.options.warranty.map(val => `
+                <button onclick="setDetailVariant('warranty', '${val}')" 
+                        class="px-5 py-2 border border-stone-200 text-xs font-semibold rounded-sm transition-all text-stone-600 hover:border-stone-400 ${val === detailSelectedWarranty ? 'variant-active' : ''}">
+                    ${val}
+                </button>
+            `).join('');
+        } else {
+            warrantySection.classList.add('hidden');
+        }
+    }
+
+    function setDetailVariant(type, value) {
+        if (type === 'chain') detailSelectedChain = value;
+        if (type === 'color') detailSelectedColor = value;
+        if (type === 'warranty') detailSelectedWarranty = value;
+        if (type === 'size') detailSelectedSize = value;
+
+        if (currentSelectedProduct) {
+            renderVariantOptions(currentSelectedProduct);
+        }
+    }
+
+    // Cart management
+    function addToBag(productId) {
+        const p = PRODUCTS_DATA.find(prod => prod.id === productId);
+        if (!p) return;
+
+        const item = {
+            id: p.id,
+            title: p.title,
+            price: p.price,
+            image: p.image,
+            chain: p.options.chainStrap ? p.options.chainStrap[0] : "Standard",
+            color: p.options.color ? p.options.color[0] : "Default Color",
+            warranty: p.options.warranty ? p.options.warranty[0] : "Complimentary 1 Year",
+            size: p.options.size ? p.options.size[0] : ""
+        };
+
+        cart.push(item);
+        updateCartDisplay();
+        showToast(`Added ${p.title} to Bag.`);
+    }
+
+    function buyNowInstant(productId) {
+        addToBag(productId);
+        toggleCartDrawer();
+    }
+
+    function addToCartFromDetail() {
+        if (!currentSelectedProduct) return;
+
+        const item = {
+            id: currentSelectedProduct.id,
+            title: currentSelectedProduct.title,
+            price: currentSelectedProduct.price,
+            image: currentSelectedProduct.gallery[selectedImageIndex] || currentSelectedProduct.image,
+            chain: detailSelectedChain || "Standard",
+            color: detailSelectedColor || "Default Tone",
+            warranty: detailSelectedWarranty || "Standard Coverage",
+            size: detailSelectedSize || ""
+        };
+
+        cart.push(item);
+        updateCartDisplay();
+        showToast(`Selected variant of ${currentSelectedProduct.title} added.`);
+    }
+
+    function buyNowFromDetail() {
+        addToCartFromDetail();
+        toggleCartDrawer();
+    }
+
+    function whatsappInquiry() {
+        if (!currentSelectedProduct) return;
+        let variantText = "";
+        if (detailSelectedChain) variantText += `\n*Strap:* ${detailSelectedChain}`;
+        if (detailSelectedColor) variantText += `\n*Color:* ${detailSelectedColor}`;
+        if (detailSelectedSize) variantText += `\n*Size Option:* ${detailSelectedSize}`;
+        if (detailSelectedWarranty) variantText += `\n*Warranty:* ${detailSelectedWarranty}`;
+
+        const msg = `Hello Pari Collection, I want to inquire about the following item:\n\n*Product:* ${currentSelectedProduct.title}\n*Brand:* ${currentSelectedProduct.brand}\n*Price:* ₹${currentSelectedProduct.price}${variantText}\n\nIs this model currently available at the Deesa Hub?`;
+        const encoded = encodeURIComponent(msg);
+        window.open(`https://wa.me/919913637090?text=${encoded}`, '_blank');
+    }
+
+    function updateCartDisplay() {
+        cartBadge.textContent = cart.length;
+
+        if (cart.length === 0) {
+            cartItemsContainer.innerHTML = `
+                <div class="text-center py-20 text-stone-400">
+                    <i class="fa-regular fa-folder-open text-4xl mb-3 opacity-25"></i>
+                    <p class="text-xs tracking-wider">Your selection bag is empty.</p>
+                </div>
+            `;
+            cartSubtotal.textContent = "₹0";
+            cartGrandtotal.textContent = "₹0";
+            return;
+        }
+
+        const subtotalSum = cart.reduce((acc, item) => acc + item.price, 0);
+
+        cartItemsContainer.innerHTML = cart.map((item, index) => `
+            <div class="flex gap-4 bg-white p-4 border border-stone-150 relative rounded-sm">
+                <button onclick="removeFromCart(${index})" class="absolute top-2 right-2 text-stone-400 hover:text-red-500 transition-colors text-sm">
+                    <i class="fa-solid fa-trash-can"></i>
+                </button>
+                <div class="w-16 h-16 bg-stone-50 border border-stone-100 flex items-center justify-center p-1 rounded-sm shrink-0">
+                    <img src="${item.image}" class="w-full h-full object-contain">
+                </div>
+                <div class="space-y-1 pr-6 flex-1">
+                    <h5 class="text-xs font-bold text-stone-800 line-clamp-1">${item.title}</h5>
+                    <div class="flex flex-wrap gap-x-2.5 gap-y-0.5 text-[9px] text-stone-500 uppercase tracking-wider font-semibold">
+                        ${item.size ? `<span>Size: ${item.size}</span>` : ''}
+                        <span>Strap: ${item.chain}</span>
+                        <span>Color: ${item.color}</span>
+                    </div>
+                    <div class="text-xs font-bold text-stone-900 pt-1">₹${item.price.toLocaleString()}</div>
+                </div>
+            </div>
+        `).join('');
+
+        cartSubtotal.textContent = `₹${subtotalSum.toLocaleString()}`;
+        cartGrandtotal.textContent = `₹${subtotalSum.toLocaleString()}`;
+    }
+
+    function removeFromCart(index) {
+        cart.splice(index, 1);
+        updateCartDisplay();
+        showToast("Removed timepiece from your selection.");
+    }
+
+    function clearCart() {
+        cart = [];
+        updateCartDisplay();
+        showToast("Cleared shopping bag.");
+    }
+
+    function switchFromSimToRealInline() {
+        closeOtpVerificationDialog();
+        toggleAdminDashboardModal(); 
+        showToast("Access the Gateways tab inside Salman's Admin panel to set real keys.");
+    }
+
+    function toggleCartDrawer() {
+        const isCurrentlyHidden = cartSidebar.classList.contains('invisible');
+        if (isCurrentlyHidden) {
+            cartSidebar.classList.remove('invisible');
+            cartOverlay.classList.remove('opacity-0');
+            cartContent.classList.remove('translate-x-full');
+        } else {
+            cartOverlay.classList.add('opacity-0');
+            cartContent.classList.add('translate-x-full');
+            setTimeout(() => {
+                cartSidebar.classList.add('invisible');
+            }, 300);
+        }
+    }
+
+    // Profile portal control logic
+    function handleProfileClick() {
+        if (currentUser) {
+            populateMemberPortal();
+            toggleProfileModal();
+        } else {
+            toggleAuthModal();
+        }
+    }
+
+    function toggleAuthModal() {
+        authModal.classList.toggle('hidden');
+    }
+
+    function toggleProfileModal() {
+        profileModal.classList.toggle('hidden');
+    }
+
+    // Auth tab switching mechanisms
+    function switchAuthTab(tab) {
+        authActiveTab = tab;
+        const tabBtnLogin = document.getElementById('tab-btn-login');
+        const tabBtnReg = document.getElementById('tab-btn-register');
+        const tabBtnAdmin = document.getElementById('tab-btn-admin');
+        const viewLogin = document.getElementById('auth-view-login');
+        const viewReg = document.getElementById('auth-view-register');
+        const viewAdmin = document.getElementById('auth-view-admin');
+
+        tabBtnLogin.className = "flex-1 py-3 border-b-2 border-transparent text-stone-400 text-center";
+        tabBtnReg.className = "flex-1 py-3 border-b-2 border-transparent text-stone-400 text-center";
+        if(tabBtnAdmin) tabBtnAdmin.className = "flex-1 py-3 border-b-2 border-transparent text-stone-400 text-center";
+
+        viewLogin.classList.add('hidden');
+        viewReg.classList.add('hidden');
+        if(viewAdmin) viewAdmin.classList.add('hidden');
+
+        if (tab === 'login') {
+            tabBtnLogin.className = "flex-1 py-3 border-b-2 border-brandBrown text-brandBrown text-center";
+            viewLogin.classList.remove('hidden');
+        } else if (tab === 'register') {
+            tabBtnReg.className = "flex-1 py-3 border-b-2 border-brandBrown text-brandBrown text-center";
+            viewReg.classList.remove('hidden');
+        } else if (tab === 'admin') {
+            tabBtnAdmin.className = "flex-1 py-3 border-b-2 border-amber-500 text-stone-800 text-center";
+            viewAdmin.classList.remove('hidden');
+        }
+    }
+
+    // Admin authentication routine
+    let generatedAdminOtp = null;
+
+    async function verifyAdminCredentialsAndSendOtp() {
+        const email = document.getElementById('admin-login-email').value.trim();
+        const pass = document.getElementById('admin-login-pass').value.trim();
+
+        if (email === "salman679786@gmail.com" && pass === "SalmanssAnsari@17786") {
+            generatedAdminOtp = Math.floor(1000 + Math.random() * 9000).toString();
+            const timestamp = new Date().toISOString().replace('T', ' ').substring(0, 19);
+
+            if (apiConfig.mode === 'live') {
+                document.getElementById('admin-credentials-section').classList.add('opacity-50', 'pointer-events-none');
+                try {
+                    await sendActualEmail(email, generatedAdminOtp);
+                    showToast(`Security OTP sent to Admin Email: ${email}`);
+                    logAdminOtp(timestamp, email, "email", generatedAdminOtp, "Live (Admin Login)");
+                } catch (err) {
+                    showToast("EmailJS API Connection Error! Please check configuration.");
+                    console.error("Admin OTP Error:", err);
+                } finally {
+                    document.getElementById('admin-credentials-section').classList.remove('opacity-50', 'pointer-events-none');
+                }
+            } else {
+                alert(`SIMULATION MODE\nYour Admin Access OTP is: ${generatedAdminOtp}`);
+                logAdminOtp(timestamp, email, "email", generatedAdminOtp, "Simulated (Admin Login)");
+            }
+
+            document.getElementById('admin-credentials-section').classList.add('hidden');
+            document.getElementById('admin-otp-section').classList.remove('hidden');
+        } else {
+            showToast("Access Denied: Invalid Admin Credentials.");
+        }
+    }
+
+    function confirmAdminOtp() {
+        const inputOtp = document.getElementById('admin-login-otp-input').value.trim();
+        if (inputOtp === generatedAdminOtp) {
+            
+            if (!registeredUsers["salman679786@gmail.com"]) {
+                registeredUsers["salman679786@gmail.com"] = {
+                    name: "Salman Khan (Master Admin)",
+                    mobile: "9913637090",
+                    email: "salman679786@gmail.com",
+                    whatsapp: "9913637090",
+                    address: "Deesa Hub, Admin Office"
+                };
+                localStorage.setItem('pari_registered_users', JSON.stringify(registeredUsers));
+            }
+            
+            currentUser = registeredUsers["salman679786@gmail.com"];
+            updateAuthDotIndicator();
+            updateAdminPanelStatus();
+            
+            showToast("Admin Authenticated Successfully!");
+            toggleAuthModal();
+
+            setTimeout(() => {
+                toggleAdminDashboardModal();
+            }, 500);
+
+            document.getElementById('admin-credentials-section').classList.remove('hidden');
+            document.getElementById('admin-otp-section').classList.add('hidden');
+            document.getElementById('admin-login-pass').value = '';
+            document.getElementById('admin-login-otp-input').value = '';
+            generatedAdminOtp = null;
+
+        } else {
+            showToast("Incorrect Security OTP. Try again.");
+        }
+    }
+
+    // OTP engine modules
+    async function sendOtpChannel(channel) {
+        let targetValue = "";
+        let fieldName = "";
+
+        if (channel === 'mobile') {
+            targetValue = document.getElementById('reg-mobile').value.trim();
+            fieldName = "Mobile Number";
+            if (targetValue.length < 10) {
+                showToast("Please enter a valid 10-digit mobile number.");
+                return;
+            }
+        } else if (channel === 'whatsapp') {
+            targetValue = document.getElementById('reg-whatsapp').value.trim();
+            fieldName = "WhatsApp Number";
+            if (targetValue.length < 10) {
+                showToast("Please enter a valid 10-digit WhatsApp number.");
+                return;
+            }
+        } else if (channel === 'email') {
+            targetValue = document.getElementById('reg-email').value.trim();
+            fieldName = "Email Address";
+            if (!targetValue.includes('@') || !targetValue.includes('.')) {
+                showToast("Please enter a valid email address.");
+                return;
+            }
+        }
+
+        currentSystemGeneratedOtp = Math.floor(1000 + Math.random() * 9000).toString();
+        pendingOtpTarget = targetValue;
+        pendingOtpChannel = channel;
+
+        document.getElementById('otp-channel-instructions').textContent = `Verification code triggered for ${fieldName}: ${targetValue}`;
+        document.getElementById('verification-dialog-input').value = "";
+        
+        const notifier = document.getElementById('simulation-otp-notifier');
+        const spinner = document.getElementById('otp-sending-spinner');
+        const timestamp = new Date().toISOString().replace('T', ' ').substring(0, 19);
+
+        if (apiConfig.mode === 'live') {
+            notifier.classList.add('hidden');
+            spinner.classList.remove('hidden');
+            document.getElementById('otp-verification-dialog').classList.remove('hidden');
+
+            try {
+                if (channel === 'email') {
+                    await sendActualEmail(targetValue, currentSystemGeneratedOtp);
+                    showToast(`Actual OTP Email sent to ${targetValue}!`);
+                    logAdminOtp(timestamp, targetValue, "email", currentSystemGeneratedOtp, "Live (EmailJS)");
+                } else {
+                    await sendActualSms(targetValue, currentSystemGeneratedOtp);
+                    showToast(`Actual OTP SMS triggered to ${targetValue}!`);
+                    logAdminOtp(timestamp, targetValue, "mobile", currentSystemGeneratedOtp, "Live (Fast2SMS/Webhook)");
+                }
+            } catch (err) {
+                console.error("OTP Delivery failed:", err);
+                showLiveCredentialsWarning();
+                logAdminOtp(timestamp, targetValue, channel, currentSystemGeneratedOtp, "Failed (Reverted)");
+            } finally {
+                spinner.classList.add('hidden');
+            }
+        } else {
+            notifier.classList.remove('hidden');
+            spinner.classList.add('hidden');
+            document.getElementById('system-otp-display').innerHTML = `Simulated Alert: Your verification code is <span class="font-black text-stone-950 underline text-base ml-1 tracking-wider">${currentSystemGeneratedOtp}</span>`;
+            document.getElementById('otp-verification-dialog').classList.remove('hidden');
+            logAdminOtp(timestamp, targetValue, channel, currentSystemGeneratedOtp, "Simulated Alert");
+        }
+    }
+
+    function showLiveCredentialsWarning() {
+        document.getElementById('otp-verification-dialog').classList.add('hidden');
+        toggleApiAssistantModal();
+    }
+
+    async function sendActualEmail(toEmail, code) {
+        if (!apiConfig.emailjs_public_key || !apiConfig.emailjs_service_id || !apiConfig.emailjs_template_id) {
+            throw new Error("Missing EmailJS Keys in configuration settings.");
+        }
+        emailjs.init(apiConfig.emailjs_public_key);
+        const params = {
+            to_email: toEmail,
+            otp_code: code,
+            subject: "Pari Collection Secure VIP Code",
+            message: `Your Pari Collection verification code is ${code}.`
+        };
+        return emailjs.send(apiConfig.emailjs_service_id, apiConfig.emailjs_template_id, params);
+    }
+
+    async function sendActualSms(toMobile, code) {
+        if (apiConfig.custom_sms_url) {
+            const formattedUrl = apiConfig.custom_sms_url
+                .replace('{mobile}', toMobile)
+                .replace('{otp}', code);
+            return fetch(formattedUrl);
+        }
+        if (!apiConfig.fast2sms_key) {
+            throw new Error("Fast2SMS API key missing.");
+        }
+        const endpoint = `https://cors-anywhere.herokuapp.com/https://www.fast2sms.com/dev/bulkV2?authorization=${apiConfig.fast2sms_key}&variables_values=${code}&route=otp&numbers=${toMobile}`;
+        return fetch(endpoint, { method: 'GET' });
+    }
+
+    function logAdminOtp(timestamp, recipient, channel, otp, mode) {
+        adminOtpLogs.unshift({ timestamp, recipient, channel, otp, mode });
+        localStorage.setItem('pari_admin_otp_logs', JSON.stringify(adminOtpLogs));
+    }
+
+    function closeOtpVerificationDialog() {
+        document.getElementById('otp-verification-dialog').classList.add('hidden');
+        currentSystemGeneratedOtp = null;
+    }
+
+    function confirmDialogOtp() {
+        const userInput = document.getElementById('verification-dialog-input').value.trim();
+        if (userInput === currentSystemGeneratedOtp) {
+            
+            if (pendingOtpChannel !== 'login') {
+                verifiedChannels[pendingOtpChannel] = true;
+                showToast(`${pendingOtpChannel.toUpperCase()} verified!`);
+            }
+            
+            if (pendingOtpChannel === 'login') {
+                let authenticatedUser = null;
+                Object.values(registeredUsers).forEach(user => {
+                    if (user.mobile === pendingOtpTarget || user.email === pendingOtpTarget) {
+                        authenticatedUser = user;
+                    }
+                });
+
+                currentUser = authenticatedUser;
+                updateAuthDotIndicator();
+                updateAdminPanelStatus(); 
+                closeOtpVerificationDialog();
+                toggleAuthModal();
+
+                showToast(`Welcome back, ${currentUser.name}!`);
+                populateMemberPortal();
+                toggleProfileModal();
+                return; 
+            }
+
+            const badgeEl = document.getElementById(`badge-v-${pendingOtpChannel}`);
+            if (badgeEl) {
+                badgeEl.classList.remove('hidden');
+            }
+            
+            const targetBtn = document.getElementById(`btn-otp-${pendingOtpChannel}`);
+            if (targetBtn) {
+                targetBtn.disabled = true;
+                targetBtn.textContent = "Verified ✔";
+                targetBtn.className = "bg-green-600 text-white font-bold text-[10px] uppercase px-4 py-2 rounded-sm shrink-0";
+            }
+
+            closeOtpVerificationDialog();
+            evaluateRegistrationViability();
+        } else {
+            showToast("Invalid verification OTP. Try again.");
+        }
+    }
+
+    function evaluateRegistrationViability() {
+        const isAllVerified = verifiedChannels.mobile && verifiedChannels.whatsapp && verifiedChannels.email;
+        const regBtn = document.getElementById('register-submit-btn');
+        
+        if (isAllVerified) {
+            regBtn.removeAttribute('disabled');
+            regBtn.className = "w-full bg-brandBrown hover:bg-black text-white py-3 text-xs font-bold uppercase tracking-widest rounded-sm transition-all duration-300 shadow-md cursor-pointer";
+        } else {
+            regBtn.setAttribute('disabled', 'true');
+            regBtn.className = "w-full bg-stone-300 text-stone-600 cursor-not-allowed py-3 text-xs font-bold uppercase tracking-widest rounded-sm transition-all duration-300";
+        }
+    }
+
+    function handleAadhaarUpload(input) {
+        if (input.files && input.files[0]) {
+            const file = input.files[0];
+            tempRegAadhaarUploaded = true;
+            tempRegAadhaarFileName = file.name;
+
+            document.getElementById('aadhaar-drop-message').classList.add('hidden');
+            document.getElementById('aadhaar-upload-preview').classList.remove('hidden');
+            document.getElementById('aadhaar-file-name').textContent = file.name;
+            showToast("Aadhaar document copy uploaded.");
+        }
+    }
+
+    function dispatchRegister() {
+        const nameVal = document.getElementById('reg-name').value.trim();
+        const addressVal = document.getElementById('reg-address').value.trim();
+        const mobileVal = document.getElementById('reg-mobile').value.trim();
+        const whatsappVal = document.getElementById('reg-whatsapp').value.trim();
+        const emailVal = document.getElementById('reg-email').value.trim();
+        const aadhaarNoVal = document.getElementById('reg-aadhaar-no').value.trim();
+
+        if (!nameVal || !addressVal) {
+            showToast("Name and address required.");
+            return;
+        }
+
+        if (aadhaarNoVal.length !== 12 || isNaN(aadhaarNoVal)) {
+            showToast("Invalid Aadhaar number.");
+            return;
+        }
+
+        if (!tempRegAadhaarUploaded) {
+            showToast("Aadhaar Scan upload required.");
+            return;
+        }
+
+        registeredUsers[mobileVal] = {
+            name: nameVal,
+            address: addressVal,
+            mobile: mobileVal,
+            whatsapp: whatsappVal,
+            email: emailVal,
+            aadhaarNo: aadhaarNoVal,
+            aadhaarDocName: tempRegAadhaarFileName
+        };
+
+        localStorage.setItem('pari_registered_users', JSON.stringify(registeredUsers));
+
+        currentUser = registeredUsers[mobileVal];
+        updateAuthDotIndicator();
+        updateAdminPanelStatus(); 
+        toggleAuthModal();
+        
+        showToast("VIP Registration Successful.");
+        populateMemberPortal();
+        toggleProfileModal();
+    }
+
+    async function requestLoginOtp() {
+        const identifier = document.getElementById('login-identifier').value.trim();
+        if (!identifier) {
+            showToast("Enter registered Mobile No. or Email.");
+            return;
+        }
+
+        let userMatch = null;
+        Object.values(registeredUsers).forEach(user => {
+            if (user.mobile === identifier || user.email === identifier) {
+                userMatch = user;
+            }
+        });
+
+        if (!userMatch) {
+            showToast("User not found. Register a new account.");
+            return;
+        }
+
+        currentSystemGeneratedOtp = Math.floor(1000 + Math.random() * 9000).toString();
+        pendingOtpTarget = identifier;
+        pendingOtpChannel = "login";
+
+        const notifier = document.getElementById('simulation-otp-notifier');
+        const spinner = document.getElementById('otp-sending-spinner');
+        const timestamp = new Date().toISOString().replace('T', ' ').substring(0, 19);
+
+        document.getElementById('otp-channel-instructions').textContent = `Verification login code triggered for: ${identifier}`;
+        document.getElementById('verification-dialog-input').value = "";
+
+        if (apiConfig.mode === 'live') {
+            notifier.classList.add('hidden');
+            spinner.classList.remove('hidden');
+            document.getElementById('otp-verification-dialog').classList.remove('hidden');
+
+            try {
+                if (identifier.includes('@')) {
+                    await sendActualEmail(identifier, currentSystemGeneratedOtp);
+                    showToast(`Login OTP sent to ${identifier}!`);
+                    logAdminOtp(timestamp, identifier, "email", currentSystemGeneratedOtp, "Live (EmailJS)");
+                } else {
+                    await sendActualSms(identifier, currentSystemGeneratedOtp);
+                    showToast(`Login OTP SMS triggered to ${identifier}!`);
+                    logAdminOtp(timestamp, identifier, "mobile", currentSystemGeneratedOtp, "Live (Fast2SMS/Webhook)");
+                }
+            } catch (err) {
+                console.error("Login OTP failed:", err);
+                showLiveCredentialsWarning();
+                logAdminOtp(timestamp, identifier, identifier.includes('@') ? 'email' : 'mobile', currentSystemGeneratedOtp, "Failed (Reverted)");
+            } finally {
+                spinner.classList.add('hidden');
+            }
+        } else {
+            notifier.classList.remove('hidden');
+            spinner.classList.add('hidden');
+            document.getElementById('system-otp-display').innerHTML = `Simulated Alert: Your Login OTP is <span class="font-black text-stone-950 underline text-base ml-1 tracking-wider">${currentSystemGeneratedOtp}</span>`;
+            document.getElementById('otp-verification-dialog').classList.remove('hidden');
+            logAdminOtp(timestamp, identifier, identifier.includes('@') ? 'email' : 'mobile', currentSystemGeneratedOtp, "Simulated Alert");
+        }
+    }
+
+    function populateMemberPortal() {
+        if (!currentUser) return;
+        document.getElementById('portal-user-name').textContent = currentUser.name;
+        document.getElementById('portal-user-mobile').textContent = currentUser.mobile;
+        document.getElementById('portal-user-whatsapp').textContent = currentUser.whatsapp;
+        document.getElementById('portal-user-email').textContent = currentUser.email;
+        
+        const rawNo = currentUser.aadhaarNo || "000000000000";
+        const masked = `${rawNo.substring(0,4)}-XXXX-XXXX`;
+        document.getElementById('portal-user-aadhaar').textContent = masked;
+
+        const docLabel = document.getElementById('portal-aadhaar-doc');
+        if (currentUser.aadhaarDocName) {
+            docLabel.innerHTML = `<i class="fa-solid fa-file-circle-check text-xs"></i> Verified: ${currentUser.aadhaarDocName}`;
+        } else {
+            docLabel.innerHTML = `<i class="fa-solid fa-file-circle-check text-xs"></i> Verified Profile Doc`;
+        }
+    }
+
+    function toggleAdminDashboardModal() {
+        if (!currentUser || currentUser.email !== 'salman679786@gmail.com') {
+            showToast("Access Denied: Only Salman Khan (Admin) permitted.");
+            return;
+        }
+
+        const modal = document.getElementById('admin-dashboard-modal');
+        const isHidden = modal.classList.contains('hidden');
+        
+        if (isHidden) {
+            modal.classList.remove('hidden');
+            renderAdminOrdersTable();
+            renderAdminOtpLogsTable();
+            renderAdminStockCatalog();
+        } else {
+            modal.classList.add('hidden');
+        }
+    }
+
+    function updateAdminPanelStatus() {
+        const adminBtn = document.getElementById('admin-dashboard-trigger');
+        if (currentUser && currentUser.email === 'salman679786@gmail.com') {
+            adminBtn.classList.remove('hidden');
+        } else {
+            adminBtn.classList.add('hidden');
+        }
+    }
+
+    function toggleApiAssistantModal() {
+        document.getElementById('api-assistant-modal').classList.toggle('hidden');
+    }
+
+    function switchToApiSettingsFromAssistant() {
+        toggleApiAssistantModal();
+        toggleAdminDashboardModal();
+        switchAdminTab('gateways');
+    }
+
+    function initAdminApiSettingsForm() {
+        document.getElementById('adm-config-emailjs-public').value = apiConfig.emailjs_public_key;
+        document.getElementById('adm-config-emailjs-service').value = apiConfig.emailjs_service_id;
+        document.getElementById('adm-config-emailjs-template').value = apiConfig.emailjs_template_id;
+        document.getElementById('adm-config-fast2sms').value = apiConfig.fast2sms_key;
+        document.getElementById('adm-config-custom-sms').value = apiConfig.custom_sms_url;
+        setApiMode(apiConfig.mode);
+    }
+
+    function setApiMode(mode) {
+        apiConfig.mode = mode;
+        const simBtn = document.getElementById('adm-mode-simulated-btn');
+        const liveBtn = document.getElementById('adm-mode-live-btn');
+
+        if (mode === 'live') {
+            liveBtn.className = "py-2.5 text-xs font-bold uppercase tracking-wider bg-amber-500 text-stone-950 border-amber-500 border rounded-sm";
+            simBtn.className = "py-2.5 text-xs font-bold uppercase tracking-wider text-stone-400 border-stone-800 border rounded-sm hover:bg-stone-800";
+        } else {
+            simBtn.className = "py-2.5 text-xs font-bold uppercase tracking-wider bg-amber-500 text-stone-950 border-amber-500 border rounded-sm";
+            liveBtn.className = "py-2.5 text-xs font-bold uppercase tracking-wider text-stone-400 border-stone-800 border rounded-sm hover:bg-stone-800";
+        }
+    }
+
+    function saveAdminApiSettings() {
+        const publicK = document.getElementById('adm-config-emailjs-public').value.trim();
+        const serviceId = document.getElementById('adm-config-emailjs-service').value.trim();
+        const templateId = document.getElementById('adm-config-emailjs-template').value.trim();
+        const fastSmsKey = document.getElementById('adm-config-fast2sms').value.trim();
+        const customUrl = document.getElementById('adm-config-custom-sms').value.trim();
+
+        apiConfig.emailjs_public_key = publicK;
+        apiConfig.emailjs_service_id = serviceId;
+        apiConfig.emailjs_template_id = templateId;
+        apiConfig.fast2sms_key = fastSmsKey;
+        apiConfig.custom_sms_url = customUrl;
+
+        localStorage.setItem('pari_api_mode', apiConfig.mode);
+        localStorage.setItem('pari_emailjs_public', publicK);
+        localStorage.setItem('pari_emailjs_service', serviceId);
+        localStorage.setItem('pari_emailjs_template', templateId);
+        localStorage.setItem('pari_fast2sms_key', fastSmsKey);
+        localStorage.setItem('pari_custom_sms_url', customUrl);
+
+        showToast("Gateway Settings Saved Successfully!");
+    }
+
+    function switchAdminTab(targetTab) {
+        const tabList = ['orders', 'otps', 'stock', 'gateways'];
+        
+        tabList.forEach(t => {
+            const btn = document.getElementById(`adm-tab-${t}`);
+            const pane = document.getElementById(`admin-view-${t}`);
+            
+            if (t === targetTab) {
+                btn.className = "w-full text-left p-3 rounded-sm bg-amber-500/10 text-amber-400 border-l-2 border-amber-500 flex items-center justify-between";
+                pane.classList.remove('hidden');
+            } else {
+                btn.className = "w-full text-left p-3 rounded-sm text-stone-400 hover:text-white flex items-center justify-between";
+                pane.classList.add('hidden');
+            }
+        });
+    }
+
+    function renderAdminOrdersTable() {
+        const tbody = document.getElementById('admin-orders-table-body');
+        document.getElementById('adm-badge-orders').textContent = adminOrders.length;
+
+        if (adminOrders.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="5" class="text-center py-12 text-stone-500">
+                        No orders received.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        tbody.innerHTML = adminOrders.map(ord => `
+            <tr class="hover:bg-stone-900 border-b border-stone-900/50">
+                <td class="py-4 text-stone-400 font-bold font-mono">${ord.id}</td>
+                <td class="py-4 font-bold text-white">${ord.customer}<span class="block text-[10px] text-stone-500 font-medium">${ord.date}</span></td>
+                <td class="py-4 max-w-xs truncate text-stone-300 font-medium">${ord.item}</td>
+                <td class="py-4 text-right text-amber-500 font-bold">₹${ord.price.toLocaleString()}</td>
+                <td class="py-4 text-center">
+                    <select onchange="updateOrderStatus('${ord.id}', this.value)" class="bg-stone-900 text-[10px] border border-stone-800 text-stone-300 font-bold px-2 py-1 rounded-sm outline-none">
+                        <option value="Pending Dispatch" ${ord.status === 'Pending Dispatch' ? 'selected' : ''}>Pending Dispatch</option>
+                        <option value="Dispatched" ${ord.status === 'Dispatched' ? 'selected' : ''}>Dispatched</option>
+                        <option value="Delivered" ${ord.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+                    </select>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    function updateOrderStatus(orderId, newStatus) {
+        const ord = adminOrders.find(o => o.id === orderId);
+        if (ord) {
+            ord.status = newStatus;
+            localStorage.setItem('pari_admin_orders', JSON.stringify(adminOrders));
+            showToast(`Order status updated to ${newStatus}.`);
+        }
+    }
+
+    function clearAllOrders() {
+        adminOrders = [];
+        localStorage.setItem('pari_admin_orders', JSON.stringify(adminOrders));
+        renderAdminOrdersTable();
+        showToast("Orders database cleared.");
+    }
+
+    function renderAdminOtpLogsTable() {
+        const tbody = document.getElementById('admin-otps-table-body');
+        document.getElementById('adm-badge-otps').textContent = adminOtpLogs.length;
+
+        if (adminOtpLogs.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="5" class="text-center py-12 text-stone-500">
+                        No logs recorded.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        tbody.innerHTML = adminOtpLogs.map(log => `
+            <tr class="hover:bg-stone-900 border-b border-stone-900/50">
+                <td class="py-3 text-stone-500">${log.timestamp}</td>
+                <td class="py-3 font-semibold text-white">${log.recipient}</td>
+                <td class="py-3 text-center">
+                    <span class="px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider ${log.channel === 'email' ? 'bg-indigo-950 text-indigo-400' : 'bg-green-950 text-green-400'}">
+                        ${log.channel}
+                    </span>
+                </td>
+                <td class="py-3 text-center text-amber-500 font-bold font-mono tracking-wider">${log.otp}</td>
+                <td class="py-3 text-right font-medium text-stone-400">${log.mode}</td>
+            </tr>
+        `).join('');
+    }
+
+    function clearAllOtpLogs() {
+        adminOtpLogs = [];
+        localStorage.setItem('pari_admin_otp_logs', JSON.stringify(adminOtpLogs));
+        renderAdminOtpLogsTable();
+        showToast("Audit logs cleaned.");
+    }
+
+    function renderAdminStockCatalog() {
+        const container = document.getElementById('admin-stock-grid-container');
+        
+        container.innerHTML = PRODUCTS_DATA.map(p => {
+            const stockVal = adminStockLevels[p.id] || { qty: 5, active: true };
+            return `
+                <div class="bg-stone-900 border border-stone-800 p-4 flex gap-4 items-center justify-between rounded-sm">
+                    <div class="flex gap-3 items-center">
+                        <img src="${p.image}" class="w-10 h-10 object-contain rounded-sm bg-white p-0.5">
+                        <div class="text-xs">
+                            <h5 class="font-bold text-white truncate max-w-[150px]">${p.title}</h5>
+                            <p class="text-[10px] text-stone-400">ID: ${p.id}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-2 items-center">
+                        <div class="flex flex-col">
+                            <span class="text-[9px] uppercase tracking-wider text-stone-500 font-bold mb-1">Quantity</span>
+                            <input type="number" value="${stockVal.qty}" min="0" oninput="updateAdminItemQty('${p.id}', this.value)" class="w-12 bg-stone-950 border border-stone-800 text-white font-bold p-1 text-center outline-none rounded-sm">
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-[9px] uppercase tracking-wider text-stone-500 font-bold mb-1">Status</span>
+                            <button onclick="toggleAdminItemStatus('${p.id}')" class="px-2 py-1.5 text-[10px] font-bold uppercase rounded-sm transition-all ${stockVal.active ? 'bg-green-950 text-green-400 border border-green-900' : 'bg-red-950 text-red-400 border border-red-900'}">
+                                ${stockVal.active ? 'Active' : 'Hidden'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function updateAdminItemQty(productId, value) {
+        if (!adminStockLevels[productId]) {
+            adminStockLevels[productId] = { qty: 5, active: true };
+        }
+        adminStockLevels[productId].qty = Math.max(0, parseInt(value) || 0);
+        localStorage.setItem('pari_admin_stock', JSON.stringify(adminStockLevels));
+        renderStandardGrid(); 
+    }
+
+    function toggleAdminItemStatus(productId) {
+        if (!adminStockLevels[productId]) {
+            adminStockLevels[productId] = { qty: 5, active: true };
+        }
+        adminStockLevels[productId].active = !adminStockLevels[productId].active;
+        localStorage.setItem('pari_admin_stock', JSON.stringify(adminStockLevels));
+        renderAdminStockCatalog();
+        renderStandardGrid(); 
+    }
+
+    function dispatchLogout() {
+        currentUser = null;
+        updateAuthDotIndicator();
+        updateAdminPanelStatus(); 
+        toggleProfileModal();
+        document.getElementById('login-identifier').value = "";
+        showToast("Logged out successfully.");
+    }
+
+    function updateAuthDotIndicator() {
+        const dot = document.getElementById('user-status-dot');
+        if (currentUser) {
+            dot.className = "absolute top-0 right-0 w-2.5 h-2.5 bg-green-500 border-2 border-brandCream rounded-full animate-pulse";
+        } else {
+            dot.className = "absolute top-0 right-0 w-2.5 h-2.5 bg-gray-400 border-2 border-brandCream rounded-full";
+        }
+    }
+
+    function showToast(message) {
+        toastMsg.textContent = message;
+        toastNotif.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+        setTimeout(() => {
+            toastNotif.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+        }, 3000);
+    }
+
+    function triggerCheckout() {
+        if (cart.length === 0) {
+            showToast("Your selection bag is empty!");
+            return;
+        }
+
+        if (!currentUser) {
+            showToast("Authentication required for VIP transactions.");
+            toggleCartDrawer();
+            toggleAuthModal();
+            return;
+        }
+
+        const timestamp = new Date().toISOString().replace('T', ' ').substring(0, 16);
+        const randId = "PARI-ORD-" + (Math.floor(Math.random() * 8999) + 1000);
+        const subtotalSum = cart.reduce((acc, item) => acc + item.price, 0);
+        const cartManifestList = cart.map(item => `${item.title} (Qty: 1)`).join(', ');
+
+        const nextOrderObj = {
+            id: randId,
+            customer: currentUser.name,
+            item: cartManifestList,
+            price: subtotalSum,
+            status: "Pending Dispatch",
+            date: timestamp
+        };
+
+        adminOrders.unshift(nextOrderObj);
+        localStorage.setItem('pari_admin_orders', JSON.stringify(adminOrders));
+
+        cart = [];
+        updateCartDisplay();
+
+        toggleCartDrawer();
+        toggleCheckoutModal();
+    }
+
+    function toggleCheckoutModal() {
+        checkoutModal.classList.toggle('hidden');
+    }
+
+    function shareProduct() {
+        if (!currentSelectedProduct) return;
+        const tempText = document.createElement('textarea');
+        tempText.value = `Take a look at this high-end item on Pari Collection: ${currentSelectedProduct.title} for only ₹${currentSelectedProduct.price}!`;
+        document.body.appendChild(tempText);
+        tempText.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempText);
+        showToast("Product link copied!");
+    }
+</script>
+</body>
+</html>
